@@ -40,3 +40,11 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Local env
+.env.local
+.env*.local
+
+# Supabase local
+supabase/.branches
+supabase/.temp

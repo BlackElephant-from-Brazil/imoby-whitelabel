@@ -13,10 +13,12 @@
 ## File Structure
 
 ### Bibliotecas
+
 - `src/lib/properties/public-queries.ts` — `searchPublishedProperties(filters)`, `getPublishedPropertyBySlug(slug)`, `getDistinctCities()`, `getDistinctNeighborhoods(cityId|citySlug)`, `getAllPublishedSlugs()`
 - `src/lib/properties/filter-parser.ts` — parse de searchParams para tipo seguro
 
 ### Site público — páginas
+
 - `src/app/(public)/imoveis/page.tsx` — listagem
 - `src/app/(public)/imoveis/[slug]/page.tsx` — detalhe (com generateMetadata)
 - `src/app/(public)/imoveis/loading.tsx` — skeleton da listagem
@@ -30,27 +32,29 @@
 - `src/app/(public)/imoveis/[slug]/whatsapp-cta.tsx` — Client component (link wa.me)
 
 ### Componentes públicos
+
 - `src/components/public/home-search-form.tsx` — substitui placeholder do hero (tipo agrupado, cidade, bairro)
 
 ### Atualizações
+
 - `src/app/(public)/page.tsx` — substituir placeholder do filtro pelo `<HomeSearchForm>` real
 
 ---
 
 ## Tasks resumidas
 
-| #   | Task                                              | Files                                              | Type   |
-| --- | ------------------------------------------------- | -------------------------------------------------- | ------ |
+| #   | Task                                                                   | Files                                              | Type   |
+| --- | ---------------------------------------------------------------------- | -------------------------------------------------- | ------ |
 | 1   | filter-parser + public-queries (search/get/cities/neighborhoods/slugs) | `lib/properties/{filter-parser,public-queries}.ts` | código |
-| 2   | HomeSearchForm (Client) e integração na home      | `components/public/home-search-form.tsx`            | código |
-| 3   | /imoveis page (Server) + filters-sidebar + sort + pagination | `app/(public)/imoveis/*` | código |
-| 4   | /imoveis loading skeletons                         | `app/(public)/imoveis/loading.tsx` etc              | código |
-| 5   | /imoveis/[slug] page (detalhe)                    | `app/(public)/imoveis/[slug]/page.tsx`              | código |
-| 6   | property-gallery (embla)                          | `app/(public)/imoveis/[slug]/property-gallery.tsx`  | código |
-| 7   | whatsapp-cta + link wa.me com mensagem            | `app/(public)/imoveis/[slug]/whatsapp-cta.tsx`      | código |
-| 8   | generateMetadata por slug (title/description/og)  | `app/(public)/imoveis/[slug]/page.tsx`              | código |
-| 9   | sitemap.ts + robots.ts                            | `app/sitemap.ts` + `app/robots.ts`                  | código |
-| 10  | QA + build + commit                                | -                                                   | QA     |
+| 2   | HomeSearchForm (Client) e integração na home                           | `components/public/home-search-form.tsx`           | código |
+| 3   | /imoveis page (Server) + filters-sidebar + sort + pagination           | `app/(public)/imoveis/*`                           | código |
+| 4   | /imoveis loading skeletons                                             | `app/(public)/imoveis/loading.tsx` etc             | código |
+| 5   | /imoveis/[slug] page (detalhe)                                         | `app/(public)/imoveis/[slug]/page.tsx`             | código |
+| 6   | property-gallery (embla)                                               | `app/(public)/imoveis/[slug]/property-gallery.tsx` | código |
+| 7   | whatsapp-cta + link wa.me com mensagem                                 | `app/(public)/imoveis/[slug]/whatsapp-cta.tsx`     | código |
+| 8   | generateMetadata por slug (title/description/og)                       | `app/(public)/imoveis/[slug]/page.tsx`             | código |
+| 9   | sitemap.ts + robots.ts                                                 | `app/sitemap.ts` + `app/robots.ts`                 | código |
+| 10  | QA + build + commit                                                    | -                                                  | QA     |
 
 ---
 
@@ -80,6 +84,7 @@
 ### Detalhe `/imoveis/[slug]`
 
 Layout:
+
 - Galeria principal (embla com thumbnails) — capa primeiro
 - Cabeçalho: badges (Para Alugar / Para Vender / status), título display serif, código font-mono
 - Bloco de preços

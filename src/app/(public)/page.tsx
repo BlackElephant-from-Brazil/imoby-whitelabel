@@ -4,18 +4,21 @@ import { ArrowRight } from 'lucide-react';
 import { getSiteSettings } from '@/lib/site-settings/get-site-settings';
 import { getActiveHeroSlides } from '@/lib/hero-slides/get-hero-slides';
 import { getFeaturedProperties, getMainFeaturedProperty } from '@/lib/properties/queries';
+import { getPublishedCities } from '@/lib/properties/public-queries';
 import { publicStorageUrl } from '@/lib/storage/public-url';
 import { HeroCarousel } from '@/components/public/hero-carousel';
+import { HomeSearchForm } from '@/components/public/home-search-form';
 import { PublicMarkdown } from '@/components/public/markdown';
 import { PropertyCard } from '@/components/public/property-card';
 
 export default async function HomePage() {
-  const [settings, slides, rentFeatured, saleFeatured, mainFeatured] = await Promise.all([
+  const [settings, slides, rentFeatured, saleFeatured, mainFeatured, cities] = await Promise.all([
     getSiteSettings(),
     getActiveHeroSlides(),
     getFeaturedProperties('rent', 6),
     getFeaturedProperties('sale', 6),
     getMainFeaturedProperty(),
+    getPublishedCities(),
   ]);
 
   const headline = settings.hero_title || 'Imóveis selecionados,\nencontrados com calma.';
@@ -59,23 +62,10 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* Filtros (placeholder até Plano 4) */}
+      {/* Filtros */}
       <section className="bg-background">
         <div className="mx-auto max-w-7xl px-6 lg:px-10">
-          <div className="bg-card shadow-float relative -mt-12 grid gap-6 p-10 md:grid-cols-3 lg:gap-10 lg:p-12">
-            <div>
-              <p className="text-eyebrow mb-3">Tipo</p>
-              <div className="text-foreground/40 text-sm">— em breve —</div>
-            </div>
-            <div className="border-border/60 md:border-l md:pl-10">
-              <p className="text-eyebrow mb-3">Cidade</p>
-              <div className="text-foreground/40 text-sm">— em breve —</div>
-            </div>
-            <div className="border-border/60 md:border-l md:pl-10">
-              <p className="text-eyebrow mb-3">Bairro</p>
-              <div className="text-foreground/40 text-sm">— em breve —</div>
-            </div>
-          </div>
+          <HomeSearchForm cities={cities} />
         </div>
       </section>
 

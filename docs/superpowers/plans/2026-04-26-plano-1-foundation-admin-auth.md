@@ -15,6 +15,7 @@
 Arquivos criados/modificados neste plano (tudo a partir da raiz do repo):
 
 ### Configuração
+
 - `package.json` — dependências e scripts
 - `tsconfig.json` — TS config (gerado pelo `create-next-app`)
 - `next.config.mjs` — config do Next.js
@@ -30,6 +31,7 @@ Arquivos criados/modificados neste plano (tudo a partir da raiz do repo):
 - `.github/workflows/ci.yml` — GitHub Actions
 
 ### Supabase
+
 - `supabase/config.toml` — Supabase CLI config
 - `supabase/migrations/20260426000001_init_enums_and_admin.sql`
 - `supabase/migrations/20260426000002_init_locations.sql`
@@ -42,6 +44,7 @@ Arquivos criados/modificados neste plano (tudo a partir da raiz do repo):
 - `scripts/setup-supabase.sh` — automação de setup
 
 ### App skeleton
+
 - `src/app/layout.tsx` — root (lang="pt-BR", fontes)
 - `src/app/globals.css` — Tailwind directives
 - `src/app/(public)/layout.tsx` — header + footer público
@@ -56,6 +59,7 @@ Arquivos criados/modificados neste plano (tudo a partir da raiz do repo):
 - `src/middleware.ts` — protege `/admin/*`
 
 ### Bibliotecas
+
 - `src/lib/env.ts` — validação de env via zod
 - `src/lib/supabase/server.ts` — cliente Server (cookies)
 - `src/lib/supabase/browser.ts` — cliente Browser
@@ -72,6 +76,7 @@ Arquivos criados/modificados neste plano (tudo a partir da raiz do repo):
 - `src/lib/auth/cookie.ts` — constantes de cookie
 
 ### Componentes
+
 - `src/components/public/site-header.tsx`
 - `src/components/public/site-footer.tsx`
 - `src/components/admin/admin-sidebar.tsx`
@@ -80,6 +85,7 @@ Arquivos criados/modificados neste plano (tudo a partir da raiz do repo):
 - `src/components/ui/*` — shadcn primitives (button, input, form, label, card, etc)
 
 ### Testes
+
 - `tests/lib/env.test.ts`
 - `tests/lib/auth/hash.test.ts`
 - `tests/lib/auth/session.test.ts`
@@ -87,6 +93,7 @@ Arquivos criados/modificados neste plano (tudo a partir da raiz do repo):
 - `tests/lib/storage/supabase-driver.test.ts`
 
 ### Documentação
+
 - `README.md` — setup local, deploy, env vars
 
 ---
@@ -94,12 +101,14 @@ Arquivos criados/modificados neste plano (tudo a partir da raiz do repo):
 ## Task 1: Inicializar projeto Next.js 15
 
 **Files:**
+
 - Create: tudo via `create-next-app`
 - Modify: `package.json` (após init)
 
 - [ ] **Step 1: Rodar `create-next-app`**
 
 Run (a partir do diretório do projeto, sem subdir):
+
 ```bash
 npx create-next-app@latest . --ts --eslint --tailwind --app --src-dir --import-alias "@/*" --no-turbopack --use-npm
 ```
@@ -119,6 +128,7 @@ Se retornar < 15: `npm install next@latest react@latest react-dom@latest` e volt
 - [ ] **Step 3: Limpar conteúdo placeholder**
 
 Substituir `src/app/page.tsx` por:
+
 ```tsx
 export default function Home() {
   return null;
@@ -145,6 +155,7 @@ git commit -m "chore: initialize Next.js 15 project with TS + Tailwind + ESLint"
 ## Task 2: Instalar dependências adicionais
 
 **Files:**
+
 - Modify: `package.json`
 
 - [ ] **Step 1: Instalar libs runtime**
@@ -175,6 +186,7 @@ git commit -m "chore: install runtime and dev dependencies"
 ## Task 3: Configurar Prettier
 
 **Files:**
+
 - Create: `.prettierrc`
 - Create: `.prettierignore`
 - Modify: `package.json` (scripts)
@@ -208,6 +220,7 @@ package-lock.json
 - [ ] **Step 3: Adicionar scripts em `package.json`**
 
 Em `"scripts"`, adicionar:
+
 ```json
 "format": "prettier --write .",
 "format:check": "prettier --check ."
@@ -230,6 +243,7 @@ git commit -m "chore: configure Prettier with Tailwind plugin"
 ## Task 4: Configurar Vitest
 
 **Files:**
+
 - Create: `vitest.config.ts`
 - Create: `tests/sanity.test.ts`
 - Modify: `package.json` (scripts)
@@ -295,6 +309,7 @@ git commit -m "chore: configure Vitest with happy-dom and path aliases"
 ## Task 5: Configurar shadcn/ui
 
 **Files:**
+
 - Create: `components.json`
 - Create: `src/lib/utils.ts`
 - Create: `src/components/ui/button.tsx`, `input.tsx`, `label.tsx`, `form.tsx`, `card.tsx`
@@ -304,6 +319,7 @@ git commit -m "chore: configure Vitest with happy-dom and path aliases"
 Run: `npx shadcn@latest init`
 
 Responder:
+
 - Style: `Default`
 - Base color: `Slate`
 - CSS variables: `Yes`
@@ -337,6 +353,7 @@ git commit -m "chore: setup shadcn/ui with base components"
 ## Task 6: Validação fail-fast de variáveis de ambiente (TDD)
 
 **Files:**
+
 - Create: `src/lib/env.ts`
 - Test: `tests/lib/env.test.ts`
 - Create: `.env.example`
@@ -448,7 +465,9 @@ export type ClientEnv = z.infer<typeof clientSchema>;
 export function parseServerEnv(source: Record<string, string | undefined>): ServerEnv {
   const result = serverSchema.safeParse(source);
   if (!result.success) {
-    const issues = result.error.issues.map((i) => `  - ${i.path.join('.')}: ${i.message}`).join('\n');
+    const issues = result.error.issues
+      .map((i) => `  - ${i.path.join('.')}: ${i.message}`)
+      .join('\n');
     throw new Error(`Invalid server environment variables:\n${issues}`);
   }
   return result.data;
@@ -457,7 +476,9 @@ export function parseServerEnv(source: Record<string, string | undefined>): Serv
 export function parseClientEnv(source: Record<string, string | undefined>): ClientEnv {
   const result = clientSchema.safeParse(source);
   if (!result.success) {
-    const issues = result.error.issues.map((i) => `  - ${i.path.join('.')}: ${i.message}`).join('\n');
+    const issues = result.error.issues
+      .map((i) => `  - ${i.path.join('.')}: ${i.message}`)
+      .join('\n');
     throw new Error(`Invalid client environment variables:\n${issues}`);
   }
   return result.data;
@@ -499,6 +520,7 @@ git commit -m "feat(env): add fail-fast environment variable validation with zod
 ## Task 7: Inicializar Supabase CLI no projeto
 
 **Files:**
+
 - Create: `supabase/config.toml` (gerado por `supabase init`)
 - Create: `supabase/.gitignore`
 - Modify: `.gitignore` (adiciona `.env.local`)
@@ -519,6 +541,7 @@ Expected: cria `supabase/config.toml` e `supabase/.gitignore`.
 - [ ] **Step 3: Atualizar `.gitignore` raiz**
 
 Adicionar ao final do `.gitignore`:
+
 ```
 # Local env
 .env.local
@@ -541,6 +564,7 @@ git commit -m "chore: initialize Supabase CLI configuration"
 ## Task 8: Migration — enums e admin (`auth_login_attempts`, `admin_credentials`)
 
 **Files:**
+
 - Create: `supabase/migrations/20260426000001_init_enums_and_admin.sql`
 
 - [ ] **Step 1: Escrever migration**
@@ -603,6 +627,7 @@ git commit -m "feat(db): add enums and admin credentials tables"
 ## Task 9: Migration — cidades e bairros
 
 **Files:**
+
 - Create: `supabase/migrations/20260426000002_init_locations.sql`
 
 - [ ] **Step 1: Escrever migration**
@@ -647,6 +672,7 @@ git commit -m "feat(db): add cities and neighborhoods tables"
 ## Task 10: Migration — properties + relations
 
 **Files:**
+
 - Create: `supabase/migrations/20260426000003_init_properties.sql`
 
 - [ ] **Step 1: Escrever migration**
@@ -778,6 +804,7 @@ git commit -m "feat(db): add properties, images and amenities tables with trigge
 ## Task 11: Migration — site_settings + hero_slides
 
 **Files:**
+
 - Create: `supabase/migrations/20260426000004_init_site_content.sql`
 
 - [ ] **Step 1: Escrever migration**
@@ -838,6 +865,7 @@ git commit -m "feat(db): add site_settings and hero_slides tables"
 ## Task 12: Migration — analytics_events
 
 **Files:**
+
 - Create: `supabase/migrations/20260426000005_init_analytics.sql`
 
 - [ ] **Step 1: Escrever migration**
@@ -875,6 +903,7 @@ git commit -m "feat(db): add analytics_events table"
 ## Task 13: Migration — RLS policies
 
 **Files:**
+
 - Create: `supabase/migrations/20260426000006_init_rls.sql`
 
 - [ ] **Step 1: Escrever migration**
@@ -954,6 +983,7 @@ git commit -m "feat(db): enable RLS and add public read policies"
 ## Task 14: Migration — storage buckets
 
 **Files:**
+
 - Create: `supabase/migrations/20260426000007_init_storage_buckets.sql`
 
 - [ ] **Step 1: Escrever migration**
@@ -1017,9 +1047,11 @@ Abrir `http://localhost:54323` no browser. Confirmar que as tabelas aparecem.
 - [ ] **Step 4: Verificar buckets**
 
 Run:
+
 ```bash
 curl -s "http://127.0.0.1:54321/storage/v1/bucket" -H "apikey: <SERVICE_ROLE_KEY>"
 ```
+
 Expected: JSON com dois buckets, `properties` e `site`.
 
 - [ ] **Step 5: Sem código novo, sem commit.**
@@ -1029,6 +1061,7 @@ Expected: JSON com dois buckets, `properties` e `site`.
 ## Task 16: Seed inicial (admin + site_settings)
 
 **Files:**
+
 - Create: `supabase/seed.sql`
 - Create: `scripts/generate-admin-hash.ts`
 
@@ -1072,9 +1105,11 @@ Run: `supabase db reset` (aplica migrations + seed automaticamente).
 - [ ] **Step 5: Validar admin foi criado**
 
 Run:
+
 ```bash
 psql "postgresql://postgres:postgres@127.0.0.1:54322/postgres" -c "SELECT username FROM admin_credentials;"
 ```
+
 Expected: linha com `admin`.
 
 - [ ] **Step 6: Commit**
@@ -1089,6 +1124,7 @@ git commit -m "feat(db): seed admin user and site_settings"
 ## Task 17: Gerar tipos TypeScript do Supabase
 
 **Files:**
+
 - Create: `src/lib/supabase/types.ts`
 - Modify: `package.json` (script)
 
@@ -1124,6 +1160,7 @@ git commit -m "feat(supabase): generate typed Database interface"
 ## Task 18: Clientes Supabase (server, browser, service-role)
 
 **Files:**
+
 - Create: `src/lib/supabase/server.ts`
 - Create: `src/lib/supabase/browser.ts`
 - Create: `src/lib/supabase/service-role.ts`
@@ -1215,6 +1252,7 @@ git commit -m "feat(supabase): add server, browser and service-role clients"
 ## Task 19: Abstração de storage — interface
 
 **Files:**
+
 - Create: `src/lib/storage/index.ts`
 
 - [ ] **Step 1: Criar interface**
@@ -1244,6 +1282,7 @@ git commit -m "feat(storage): add StorageDriver interface"
 ## Task 20: Abstração de storage — implementação Supabase (TDD)
 
 **Files:**
+
 - Create: `src/lib/storage/supabase-driver.ts`
 - Create: `src/lib/storage/get-driver.ts`
 - Test: `tests/lib/storage/supabase-driver.test.ts`
@@ -1259,7 +1298,9 @@ function makeMockClient() {
   const remove = vi.fn().mockResolvedValue({ data: null, error: null });
   const getPublicUrl = vi
     .fn()
-    .mockReturnValue({ data: { publicUrl: 'https://x.supabase.co/storage/v1/object/public/site/abc/file.png' } });
+    .mockReturnValue({
+      data: { publicUrl: 'https://x.supabase.co/storage/v1/object/public/site/abc/file.png' },
+    });
   const createSignedUrl = vi
     .fn()
     .mockResolvedValue({ data: { signedUrl: 'https://signed.example/x' }, error: null });
@@ -1390,6 +1431,7 @@ git commit -m "feat(storage): implement Supabase storage driver"
 ## Task 21: Auth — wrappers bcrypt (TDD)
 
 **Files:**
+
 - Create: `src/lib/auth/hash.ts`
 - Test: `tests/lib/auth/hash.test.ts`
 
@@ -1456,6 +1498,7 @@ git commit -m "feat(auth): add bcrypt password hashing helpers"
 ## Task 22: Auth — JWT session (TDD)
 
 **Files:**
+
 - Create: `src/lib/auth/session.ts`
 - Create: `src/lib/auth/cookie.ts`
 - Test: `tests/lib/auth/session.test.ts`
@@ -1550,6 +1593,7 @@ git commit -m "feat(auth): add JWT session sign/verify helpers"
 ## Task 23: Auth — rate limit (TDD)
 
 **Files:**
+
 - Create: `src/lib/auth/rate-limit.ts`
 - Test: `tests/lib/auth/rate-limit.test.ts`
 
@@ -1664,6 +1708,7 @@ git commit -m "feat(auth): add login rate limiting helpers"
 ## Task 24: Auth — getSession e requireAdmin
 
 **Files:**
+
 - Create: `src/lib/auth/get-session.ts`
 - Create: `src/lib/auth/require-admin.ts`
 
@@ -1720,6 +1765,7 @@ git commit -m "feat(auth): add getSession and requireAdmin helpers"
 ## Task 25: Middleware — proteger `/admin/*`
 
 **Files:**
+
 - Create: `src/middleware.ts`
 
 - [ ] **Step 1: Criar `src/middleware.ts`**
@@ -1782,6 +1828,7 @@ git commit -m "feat(auth): add middleware to protect /admin routes"
 ## Task 26: Layout público — header e footer com `site_settings`
 
 **Files:**
+
 - Create: `src/app/(public)/layout.tsx`
 - Create: `src/app/(public)/page.tsx`
 - Create: `src/components/public/site-header.tsx`
@@ -1807,7 +1854,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="pt-BR" className={inter.variable}>
-      <body className="min-h-screen bg-background font-sans antialiased">{children}</body>
+      <body className="bg-background min-h-screen font-sans antialiased">{children}</body>
     </html>
   );
 }
@@ -1940,9 +1987,7 @@ export default function HomePage() {
   return (
     <div className="container mx-auto px-4 py-16">
       <h1 className="text-3xl font-bold">Em breve</h1>
-      <p className="mt-2 text-slate-600">
-        O conteúdo da home será montado nos próximos planos.
-      </p>
+      <p className="mt-2 text-slate-600">O conteúdo da home será montado nos próximos planos.</p>
     </div>
   );
 }
@@ -1953,6 +1998,7 @@ export default function HomePage() {
 Subir Supabase local se ainda não estiver: `supabase start`.
 
 Criar `.env.local` com as URLs/keys do Supabase local + um `AUTH_SECRET` qualquer:
+
 ```
 NEXT_PUBLIC_SUPABASE_URL=http://127.0.0.1:54321
 NEXT_PUBLIC_SUPABASE_ANON_KEY=<anon key local>
@@ -1977,6 +2023,7 @@ git commit -m "feat(public): add public layout with header/footer driven by site
 ## Task 27: Login admin — página + Server Action
 
 **Files:**
+
 - Create: `src/app/admin/login/page.tsx`
 - Create: `src/app/admin/login/actions.ts`
 
@@ -2095,7 +2142,13 @@ export default function AdminLoginPage() {
           </div>
           <div>
             <Label htmlFor="password">Senha</Label>
-            <Input id="password" name="password" type="password" autoComplete="current-password" required />
+            <Input
+              id="password"
+              name="password"
+              type="password"
+              autoComplete="current-password"
+              required
+            />
           </div>
           {state.error && <p className="text-sm text-red-600">{state.error}</p>}
           <SubmitButton />
@@ -2124,6 +2177,7 @@ git commit -m "feat(auth): add admin login page and server action"
 ## Task 28: Logout — endpoint + componente
 
 **Files:**
+
 - Create: `src/app/admin/logout/route.ts`
 - Create: `src/components/admin/logout-button.tsx`
 
@@ -2140,7 +2194,9 @@ export async function POST() {
     path: ADMIN_COOKIE_PATH,
     maxAge: 0,
   });
-  return NextResponse.redirect(new URL('/admin/login', process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'));
+  return NextResponse.redirect(
+    new URL('/admin/login', process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'),
+  );
 }
 ```
 
@@ -2172,12 +2228,14 @@ git commit -m "feat(auth): add logout endpoint and button"
 ## Task 29: Layout admin — sidebar e topbar (com route groups)
 
 **Contexto:** o login não pode herdar sidebar/topbar do admin. Solução: usar dois **route groups** dentro de `/admin`:
+
 - `(auth)` — login (sem sidebar/topbar)
 - `(dashboard)` — todas as rotas protegidas (sidebar + topbar + `requireAdmin`)
 
 Route groups com parênteses **não aparecem na URL** — o login continua em `/admin/login` e o dashboard em `/admin`.
 
 **Files:**
+
 - Move: `src/app/admin/login/page.tsx` → `src/app/admin/(auth)/login/page.tsx`
 - Move: `src/app/admin/login/actions.ts` → `src/app/admin/(auth)/login/actions.ts`
 - Create: `src/app/admin/(auth)/layout.tsx` (passthrough — sem chrome)
@@ -2221,11 +2279,7 @@ export function AdminSidebar() {
       <div className="border-b px-4 py-4 text-base font-semibold">Painel</div>
       <nav className="flex flex-col gap-1 p-2 text-sm">
         {NAV.map((item) => (
-          <Link
-            key={item.href}
-            href={item.href}
-            className="rounded px-3 py-2 hover:bg-slate-100"
-          >
+          <Link key={item.href} href={item.href} className="rounded px-3 py-2 hover:bg-slate-100">
             {item.label}
           </Link>
         ))}
@@ -2313,6 +2367,7 @@ git commit -m "feat(admin): add admin layout with sidebar/topbar via (auth) and 
 ## Task 30: Dashboard skeleton
 
 **Files:**
+
 - Create: `src/app/admin/(dashboard)/page.tsx`
 
 - [ ] **Step 1: Criar dashboard placeholder**
@@ -2348,6 +2403,7 @@ git commit -m "feat(admin): add dashboard skeleton page"
 ## Task 31: Editar credenciais — `/admin/conta`
 
 **Files:**
+
 - Create: `src/app/admin/(dashboard)/conta/page.tsx`
 - Create: `src/app/admin/(dashboard)/conta/actions.ts`
 
@@ -2369,12 +2425,10 @@ const schema = z
     new_password: z.string().min(8).max(256).optional().or(z.literal('')),
     confirm_password: z.string().optional().or(z.literal('')),
   })
-  .refine(
-    (d) =>
-      !d.new_password ||
-      (d.new_password && d.new_password === d.confirm_password),
-    { message: 'Confirmação não confere', path: ['confirm_password'] },
-  );
+  .refine((d) => !d.new_password || (d.new_password && d.new_password === d.confirm_password), {
+    message: 'Confirmação não confere',
+    path: ['confirm_password'],
+  });
 
 export type CredentialsState = { error?: string; success?: boolean };
 
@@ -2463,7 +2517,13 @@ export function ContaForm({ currentUsername }: { currentUsername: string }) {
     <form action={action} className="space-y-4">
       <div>
         <Label htmlFor="username">Usuário</Label>
-        <Input id="username" name="username" defaultValue={currentUsername} required minLength={3} />
+        <Input
+          id="username"
+          name="username"
+          defaultValue={currentUsername}
+          required
+          minLength={3}
+        />
       </div>
       <div>
         <Label htmlFor="current_password">Senha atual</Label>
@@ -2503,6 +2563,7 @@ git commit -m "feat(admin): add credentials editing page"
 ## Task 32: Configuração Netlify
 
 **Files:**
+
 - Create: `netlify.toml`
 
 - [ ] **Step 1: Criar `netlify.toml`**
@@ -2544,6 +2605,7 @@ git commit -m "chore(netlify): add Netlify build configuration"
 ## Task 33: GitHub Actions CI
 
 **Files:**
+
 - Create: `.github/workflows/ci.yml`
 
 - [ ] **Step 1: Criar `.github/workflows/ci.yml`**
@@ -2597,11 +2659,12 @@ git commit -m "ci: add GitHub Actions workflow with typecheck/lint/test/format"
 ## Task 34: README setup section
 
 **Files:**
+
 - Create: `README.md`
 
 - [ ] **Step 1: Criar `README.md`**
 
-```markdown
+````markdown
 # Imoby Whitelabel
 
 CMS imobiliário white-label single-tenant. Cada cliente recebe seu próprio deploy + Supabase + domínio.
@@ -2626,34 +2689,43 @@ Next.js 15 (App Router), TypeScript, TailwindCSS, shadcn/ui, Supabase (Postgres 
    cd imoby-whitelabel
    npm install
    ```
+````
 
 2. **Subir Supabase local**
+
    ```bash
    supabase start
    ```
+
    Anotar `API URL`, `anon key`, `service_role key` da saída.
 
 3. **Aplicar migrations + seed**
+
    ```bash
    supabase db reset
    ```
 
 4. **Configurar `.env.local`**
+
    ```bash
    cp .env.example .env.local
    # Preencher os valores
    ```
+
    `AUTH_SECRET` precisa ter ≥ 32 caracteres aleatórios. Gere com:
+
    ```bash
    node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
    ```
 
 5. **Gerar tipos TypeScript**
+
    ```bash
    npm run db:types
    ```
 
 6. **Rodar dev server**
+
    ```bash
    npm run dev
    ```
@@ -2666,17 +2738,17 @@ Next.js 15 (App Router), TypeScript, TailwindCSS, shadcn/ui, Supabase (Postgres 
 
 ## Scripts
 
-| Script | Descrição |
-|---|---|
-| `npm run dev` | Dev server |
-| `npm run build` | Build produção |
-| `npm run start` | Servir build |
-| `npm run typecheck` | Type check (tsc --noEmit) |
-| `npm run lint` | ESLint |
-| `npm run test` | Vitest |
-| `npm run format` | Prettier write |
-| `npm run format:check` | Prettier check |
-| `npm run db:types` | Gerar tipos do Supabase |
+| Script                 | Descrição                 |
+| ---------------------- | ------------------------- |
+| `npm run dev`          | Dev server                |
+| `npm run build`        | Build produção            |
+| `npm run start`        | Servir build              |
+| `npm run typecheck`    | Type check (tsc --noEmit) |
+| `npm run lint`         | ESLint                    |
+| `npm run test`         | Vitest                    |
+| `npm run format`       | Prettier write            |
+| `npm run format:check` | Prettier check            |
+| `npm run db:types`     | Gerar tipos do Supabase   |
 
 ## Deploy
 
@@ -2691,14 +2763,15 @@ Deploy automático no Netlify via push para `main`. Configurar env vars no paine
 5. Aplicar seed: `psql $DATABASE_URL -f supabase/seed.sql`
 6. Conectar repo ao Netlify, configurar env vars + domínio
 7. Acessar `<dominio>/admin/login`, trocar credenciais imediatamente
-```
+
+````
 
 - [ ] **Step 2: Commit**
 
 ```bash
 git add README.md
 git commit -m "docs: add setup and deploy README"
-```
+````
 
 ---
 
@@ -2720,6 +2793,7 @@ npm run db:types
 ```bash
 npm run build
 ```
+
 Expected: sem erros.
 
 - [ ] **Step 3: Subir em modo prod**
@@ -2727,6 +2801,7 @@ Expected: sem erros.
 ```bash
 npm run start
 ```
+
 (em outra aba/terminal)
 
 - [ ] **Step 4: Smoke tests manuais**
@@ -2751,6 +2826,7 @@ npm run lint
 npm run test
 npm run format:check
 ```
+
 Expected: tudo verde.
 
 - [ ] **Step 7: Commit final do plano**
@@ -2766,14 +2842,14 @@ git commit -m "chore: complete Plan 1 (Foundation + Admin Auth)"
 
 Itens do spec (`docs/superpowers/specs/2026-04-26-imoby-whitelabel-cms-design.md`) cobertos por este plano:
 
-| Seção do spec | Tasks |
-|---|---|
-| 2. Stack | 1, 2, 5 |
-| 3. Estrutura de pastas | 1, 17, 26, 29, 30, 31 |
-| 4. Camada de storage | 19, 20 |
-| 5. Schema do banco — enums + admin + locations + properties + site_content + analytics + RLS + buckets + seed | 8–16 |
-| 6. Autenticação do admin (login, middleware, helpers, edição credenciais) | 21–25, 27, 28, 31 |
-| 11. Configuração e deploy (env vars, Netlify, CI, README) | 6, 32, 33, 34 |
+| Seção do spec                                                                                                 | Tasks                 |
+| ------------------------------------------------------------------------------------------------------------- | --------------------- |
+| 2. Stack                                                                                                      | 1, 2, 5               |
+| 3. Estrutura de pastas                                                                                        | 1, 17, 26, 29, 30, 31 |
+| 4. Camada de storage                                                                                          | 19, 20                |
+| 5. Schema do banco — enums + admin + locations + properties + site_content + analytics + RLS + buckets + seed | 8–16                  |
+| 6. Autenticação do admin (login, middleware, helpers, edição credenciais)                                     | 21–25, 27, 28, 31     |
+| 11. Configuração e deploy (env vars, Netlify, CI, README)                                                     | 6, 32, 33, 34         |
 
 Itens **não** cobertos por este plano (ficam para os Planos 2–5, conforme decomposição):
 

@@ -19,31 +19,31 @@ O sistema **não realiza vendas** — apenas exibe imóveis e captura interesse 
 
 ## 2. Stack
 
-| Camada | Escolha |
-|---|---|
-| Framework | **Next.js 15 (App Router)** — Server Components no site público, Server Actions no admin |
-| Estilo | **TailwindCSS** + **shadcn/ui** |
-| Banco | **Supabase Postgres** com migrations versionadas |
+| Camada           | Escolha                                                                                  |
+| ---------------- | ---------------------------------------------------------------------------------------- |
+| Framework        | **Next.js 15 (App Router)** — Server Components no site público, Server Actions no admin |
+| Estilo           | **TailwindCSS** + **shadcn/ui**                                                          |
+| Banco            | **Supabase Postgres** com migrations versionadas                                         |
 | Storage de mídia | **Supabase Storage** (abstraído atrás de `lib/storage/` para migrar para S3 futuramente) |
-| Auth admin | Tabela própria `admin_credentials` + cookie HTTP-only com JWT (`jose`) |
-| Mapas | **Google Places Autocomplete API** (proxy server-side) |
-| Deploy | **Netlify** com `@netlify/plugin-nextjs`, deploy automático via push no Git |
-| Locale | **pt-BR**, moeda BRL, datas `dd/mm/aaaa` |
+| Auth admin       | Tabela própria `admin_credentials` + cookie HTTP-only com JWT (`jose`)                   |
+| Mapas            | **Google Places Autocomplete API** (proxy server-side)                                   |
+| Deploy           | **Netlify** com `@netlify/plugin-nextjs`, deploy automático via push no Git              |
+| Locale           | **pt-BR**, moeda BRL, datas `dd/mm/aaaa`                                                 |
 
 ### Bibliotecas principais
 
-| Categoria | Ferramenta |
-|---|---|
-| Forms | `react-hook-form` + `@hookform/resolvers/zod` |
-| Validação | `zod` (compartilhada entre client e server) |
-| Tabelas admin | `@tanstack/react-table` |
-| Markdown | `react-markdown` + `remark-gfm` |
-| Charts | `recharts` |
-| Drag-drop upload | `react-dropzone` |
-| JWT | `jose` |
-| Hashing | `bcryptjs` |
-| Supabase | `@supabase/supabase-js` + `@supabase/ssr` |
-| Datas | `date-fns` (locale pt-BR) |
+| Categoria        | Ferramenta                                    |
+| ---------------- | --------------------------------------------- |
+| Forms            | `react-hook-form` + `@hookform/resolvers/zod` |
+| Validação        | `zod` (compartilhada entre client e server)   |
+| Tabelas admin    | `@tanstack/react-table`                       |
+| Markdown         | `react-markdown` + `remark-gfm`               |
+| Charts           | `recharts`                                    |
+| Drag-drop upload | `react-dropzone`                              |
+| JWT              | `jose`                                        |
+| Hashing          | `bcryptjs`                                    |
+| Supabase         | `@supabase/supabase-js` + `@supabase/ssr`     |
+| Datas            | `date-fns` (locale pt-BR)                     |
 
 ### Tooling
 
@@ -458,6 +458,7 @@ Criados na migration via SQL ou manualmente no dashboard Supabase:
 Form com campos: `username`, `senha_atual`, `nova_senha`, `confirmar_nova_senha`.
 
 Server Action `updateCredentialsAction`:
+
 1. `requireAdmin()`
 2. `verifyPassword(senha_atual, current.password_hash)` — em falha, retorna erro
 3. Valida nova senha (≥ 8 chars, igual à confirmação)
@@ -541,7 +542,7 @@ const sessionToken = crypto.randomUUID();
 export function normalizeName(s: string): string {
   return s
     .normalize('NFD')
-    .replace(/[̀-ͯ]/g, '')   // remove combining diacritical marks
+    .replace(/[̀-ͯ]/g, '') // remove combining diacritical marks
     .toLowerCase()
     .trim()
     .replace(/\s+/g, ' ');
@@ -593,12 +594,14 @@ Server Component parseia `searchParams`, monta query Supabase tipada, retorna SS
 Slug: `apartamento-vila-madalena-sao-paulo-imb-0042` (tipo + bairro + cidade + código).
 
 Server Component:
+
 1. `slug = params.slug`
 2. Query: `SELECT properties.*, neighborhoods.name AS neighborhood_name, cities.name AS city_name, cities.state_code FROM properties JOIN ... WHERE slug = $1 AND published_at IS NOT NULL`
 3. Se não encontrado → `notFound()` (404)
 4. Buscas paralelas: `property_images ORDER BY sort_order` e `property_amenities`
 
 **Layout:**
+
 - Galeria de fotos (carrossel principal + thumbnails; capa primeiro)
 - Cabeçalho: título, código, badges "Para Alugar" / "Para Vender"
 - Bloco de preços: aluguel, venda, condomínio, IPTU
@@ -633,6 +636,7 @@ Componente `<AnalyticsTracker />` no layout público:
 **Root `app/layout.tsx`**: `<html lang="pt-BR">`, fontes via `next/font`, meta global de `site_settings`.
 
 **`/imoveis/[slug]/page.tsx`** exporta `generateMetadata`:
+
 - `title`: `"<title> | <company_name>"`
 - `description`: primeiros 160 chars da descrição
 - `openGraph.images`: capa do imóvel (URL absoluta)
@@ -641,6 +645,7 @@ Componente `<AnalyticsTracker />` no layout público:
 **`app/sitemap.ts`**: páginas estáticas `/`, `/imoveis` + um entry por imóvel publicado com `lastmod = updated_at`.
 
 **`app/robots.ts`**:
+
 ```
 User-agent: *
 Allow: /
@@ -667,15 +672,15 @@ Sitemap: <NEXT_PUBLIC_SITE_URL>/sitemap.xml
 
 KPIs (período selecionável: 7d / 30d / 90d / 12m, default 30d):
 
-| KPI | Query |
-|---|---|
-| Visitas totais | `COUNT(*) WHERE event_type='page_view' AND occurred_at >= now() - interval '...'` |
-| Visitantes únicos | `COUNT(DISTINCT session_id)` no período |
-| Visualizações de imóveis | `COUNT(*) WHERE event_type='property_view'` |
-| Cliques em contato | `COUNT(*) WHERE event_type='contact_click'` |
-| Taxa de conversão | `cliques / visualizações_de_imóveis` (%) |
-| Imóveis publicados | `COUNT(*) FROM properties WHERE published_at IS NOT NULL` |
-| Imóveis em rascunho | `COUNT(*) FROM properties WHERE published_at IS NULL` |
+| KPI                      | Query                                                                             |
+| ------------------------ | --------------------------------------------------------------------------------- |
+| Visitas totais           | `COUNT(*) WHERE event_type='page_view' AND occurred_at >= now() - interval '...'` |
+| Visitantes únicos        | `COUNT(DISTINCT session_id)` no período                                           |
+| Visualizações de imóveis | `COUNT(*) WHERE event_type='property_view'`                                       |
+| Cliques em contato       | `COUNT(*) WHERE event_type='contact_click'`                                       |
+| Taxa de conversão        | `cliques / visualizações_de_imóveis` (%)                                          |
+| Imóveis publicados       | `COUNT(*) FROM properties WHERE published_at IS NOT NULL`                         |
+| Imóveis em rascunho      | `COUNT(*) FROM properties WHERE published_at IS NULL`                             |
 
 **Gráfico de visitas (linha, período):** eixo X por dia, duas séries (`page_view`, `property_view`), via `recharts`.
 
@@ -736,20 +741,24 @@ Form de edição de credenciais descrito na seção 6.
 Zod schemas usados tanto no client (RHF) quanto na server action (revalidação no servidor — proteção mesmo se cliente burlar).
 
 ```ts
-export const propertySchema = z.object({
-  category: z.enum(['residential','commercial','mixed']),
-  type: z.enum([...allTypes]),
-  title: z.string().min(3).max(200),
-  description: z.string().default(''),
-  for_rent: z.boolean(),
-  for_sale: z.boolean(),
-  rent_price: z.number().positive().optional(),
-  sale_price: z.number().positive().optional(),
-  // ... demais campos
-}).refine(d => d.for_rent || d.for_sale, { message: 'Pelo menos uma finalidade' })
-  .refine(d => !d.for_rent || d.rent_price != null, { message: 'Preço de aluguel obrigatório' })
-  .refine(d => !d.for_sale || d.sale_price != null, { message: 'Preço de venda obrigatório' })
-  .refine(d => typeMatchesCategory(d.type, d.category), { message: 'Tipo incompatível com categoria' });
+export const propertySchema = z
+  .object({
+    category: z.enum(['residential', 'commercial', 'mixed']),
+    type: z.enum([...allTypes]),
+    title: z.string().min(3).max(200),
+    description: z.string().default(''),
+    for_rent: z.boolean(),
+    for_sale: z.boolean(),
+    rent_price: z.number().positive().optional(),
+    sale_price: z.number().positive().optional(),
+    // ... demais campos
+  })
+  .refine((d) => d.for_rent || d.for_sale, { message: 'Pelo menos uma finalidade' })
+  .refine((d) => !d.for_rent || d.rent_price != null, { message: 'Preço de aluguel obrigatório' })
+  .refine((d) => !d.for_sale || d.sale_price != null, { message: 'Preço de venda obrigatório' })
+  .refine((d) => typeMatchesCategory(d.type, d.category), {
+    message: 'Tipo incompatível com categoria',
+  });
 ```
 
 ## 10. Métricas — visão consolidada
@@ -820,6 +829,7 @@ Script `scripts/setup-supabase.sh` automatiza steps 4-6.
 ```
 
 **Setup no painel Netlify:**
+
 1. Conectar repo GitHub (auto-deploy em push para `main`)
 2. Configurar env vars (Settings → Environment variables)
 3. Configurar domínio customizado
@@ -848,6 +858,7 @@ npm run test                 # vitest (validações, formatadores, extração de
 ### CI (GitHub Actions)
 
 `.github/workflows/ci.yml` em PRs e push:
+
 1. `npm ci`
 2. `npm run typecheck`
 3. `npm run lint`

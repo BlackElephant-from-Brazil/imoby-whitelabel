@@ -1,0 +1,27 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git add *)",
+      "Bash(git commit -m ' *)",
+      "Bash(git checkout *)",
+      "Bash(git -C \"C:/Users/guilh/OneDrive/Documents/BlackElephant/Projetos/imoby-whitelabel\" branch)",
+      "Bash(npx create-next-app@latest . --ts --eslint --tailwind --app --src-dir --import-alias \"@/*\" --no-turbopack --use-npm --yes)",
+      "Bash(npx next *)",
+      "Bash(npm install *)",
+      "Bash(npm run *)",
+      "Bash(echo \"PID: $!\")",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:3000)",
+      "Bash(git -C \"C:/Users/guilh/OneDrive/Documents/BlackElephant/Projetos/imoby-whitelabel\" status)",
+      "Bash(git ls-tree *)",
+      "Bash(node -e \"const lock = require\\('./package-lock.json'\\); const pkgs = ['next','react','react-dom','eslint-config-next']; pkgs.forEach\\(p => { const v = lock.packages?.['node_modules/'+p]?.version || lock.dependencies?.[p]?.version; console.log\\(p + ': ' + v\\); }\\);\")",
+      "Bash(node -e \"const lock = require\\('./package-lock.json'\\); console.log\\('lockfileVersion:', lock.lockfileVersion\\); console.log\\('name:', lock.name\\);\")",
+      "Bash(node -e \"const lock = require\\('./package-lock.json'\\); const next = lock.packages['node_modules/next']; console.log\\('next resolved:', next?.version, 'engines:', JSON.stringify\\(next?.engines\\)\\);\")",
+      "Bash(node -e ' *)",
+      "Bash(curl -s http://localhost:3000)",
+      "Bash(git -C \"C:/Users/guilh/OneDrive/Documents/BlackElephant/Projetos/imoby-whitelabel\" log --oneline -5)",
+      "Bash(echo \"EXIT_CODE:$?\")",
+      "Bash(node -e \"const p=require\\('./package.json'\\); console.log\\('deps:', Object.keys\\(p.dependencies||{}\\).join\\(', '\\)\\); console.log\\('devDeps:', Object.keys\\(p.devDependencies||{}\\).join\\(', '\\)\\);\")",
+      "Bash(git commit *)"
+    ]
+  }
+}

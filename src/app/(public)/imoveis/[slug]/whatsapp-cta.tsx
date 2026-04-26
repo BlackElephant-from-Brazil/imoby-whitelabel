@@ -1,20 +1,28 @@
 'use client';
 
 import { MessageCircle } from 'lucide-react';
+import { track } from '@/lib/analytics/track-client';
 import { cn } from '@/lib/utils';
 
 type Props = {
   whatsapp: string; // E.164 +5511…
   message: string;
   variant?: 'sidebar' | 'sticky';
+  propertyId?: string;
+  path?: string;
 };
 
-export function WhatsAppCTA({ whatsapp, message, variant = 'sidebar' }: Props) {
+export function WhatsAppCTA({ whatsapp, message, variant = 'sidebar', propertyId, path }: Props) {
   const number = whatsapp.replace(/\D/g, '');
   const href = `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
 
   function handleClick() {
-    // TODO(Plano 5): track contact_click via sendBeacon to /api/analytics/track
+    track({
+      event_type: 'contact_click',
+      path: path ?? (typeof window !== 'undefined' ? window.location.pathname : '/'),
+      property_id: propertyId ?? null,
+      metadata: { channel: 'whatsapp' },
+    });
   }
 
   if (variant === 'sticky') {

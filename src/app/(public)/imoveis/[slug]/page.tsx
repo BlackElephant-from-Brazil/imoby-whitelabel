@@ -14,6 +14,7 @@ import {
 } from '@/lib/properties/constants';
 import { PublicMarkdown } from '@/components/public/markdown';
 import { PropertyGallery } from './property-gallery';
+import { PropertyViewTracker } from './property-view-tracker';
 import { WhatsAppCTA } from './whatsapp-cta';
 
 export const revalidate = 60;
@@ -110,6 +111,7 @@ export default async function PropertyDetailPage({ params }: { params: Promise<P
 
   return (
     <article className="bg-background pb-32 lg:pb-0">
+      <PropertyViewTracker propertyId={property.id} path={`/imoveis/${slug}`} />
       <div className="mx-auto max-w-7xl px-6 pt-8 pb-6 lg:px-10">
         <Link
           href="/imoveis"
@@ -234,7 +236,12 @@ export default async function PropertyDetailPage({ params }: { params: Promise<P
 
             {hasWhatsapp ? (
               <div className="mt-8 hidden lg:block">
-                <WhatsAppCTA whatsapp={settings!.company_whatsapp!} message={whatsappMessage} />
+                <WhatsAppCTA
+                  whatsapp={settings!.company_whatsapp!}
+                  message={whatsappMessage}
+                  propertyId={property.id}
+                  path={`/imoveis/${slug}`}
+                />
               </div>
             ) : (
               <div className="text-foreground/55 mt-8 hidden text-xs lg:block">
@@ -269,6 +276,8 @@ export default async function PropertyDetailPage({ params }: { params: Promise<P
           whatsapp={settings!.company_whatsapp!}
           message={whatsappMessage}
           variant="sticky"
+          propertyId={property.id}
+          path={`/imoveis/${slug}`}
         />
       )}
     </article>

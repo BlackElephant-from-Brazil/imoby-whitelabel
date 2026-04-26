@@ -13,6 +13,7 @@ import {
 import { serializeFilters } from '@/lib/properties/filter-parser';
 import type { CityLite, NeighborhoodLite } from '@/lib/properties/public-queries';
 import type { PropertyType } from '@/lib/supabase/types';
+import { track } from '@/lib/analytics/track-client';
 
 type Props = {
   cities: CityLite[];
@@ -51,6 +52,16 @@ export function HomeSearchForm({ cities }: Props) {
       tipos: type ? [type] : [],
       cidadeSlug: citySlug || null,
       bairrosSlugs: neighborhoodSlugs,
+    });
+    track({
+      event_type: 'search_submit',
+      path: '/',
+      metadata: {
+        source: 'home',
+        tipo: type || null,
+        cidade: citySlug || null,
+        bairros: neighborhoodSlugs,
+      },
     });
     startTransition(() => {
       router.push(`/imoveis${qs ? `?${qs}` : ''}`);

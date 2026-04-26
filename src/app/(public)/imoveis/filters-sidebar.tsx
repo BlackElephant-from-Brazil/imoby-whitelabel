@@ -14,6 +14,7 @@ import {
   TYPE_LABELS,
 } from '@/lib/properties/constants';
 import { serializeFilters, type PublicFilters } from '@/lib/properties/filter-parser';
+import { track } from '@/lib/analytics/track-client';
 import type { CityLite, NeighborhoodLite } from '@/lib/properties/public-queries';
 import type { Amenity, PropertyCategory, PropertyType } from '@/lib/supabase/types';
 import { cn } from '@/lib/utils';
@@ -53,6 +54,27 @@ export function FiltersSidebar({ filters, cities, initialNeighborhoods }: Props)
   }, [draft.cidadeSlug, filters.cidadeSlug, initialNeighborhoods]);
 
   function apply(next: PublicFilters) {
+    track({
+      event_type: 'search_submit',
+      path: '/imoveis',
+      metadata: {
+        source: 'sidebar',
+        finalidade: next.finalidade,
+        categoria: next.categoria,
+        tipos: next.tipos,
+        cidade: next.cidadeSlug,
+        bairros: next.bairrosSlugs,
+        precoMin: next.precoMin,
+        precoMax: next.precoMax,
+        quartosMin: next.quartosMin,
+        banheirosMin: next.banheirosMin,
+        vagasMin: next.vagasMin,
+        areaMin: next.areaMin,
+        areaMax: next.areaMax,
+        comodidades: next.comodidades,
+        q: next.q || null,
+      },
+    });
     startTransition(() => {
       router.push(`/imoveis?${serializeFilters({ ...next, pagina: 1 })}`);
     });

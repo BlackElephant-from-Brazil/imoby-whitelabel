@@ -13,6 +13,7 @@
 ## File Structure
 
 ### Bibliotecas
+
 - `src/lib/analytics/track-client.ts` — helpers do client (`getOrCreateSession`, `track(...)`)
 - `src/lib/analytics/server-track.ts` — Server Action para `contact_click` quando dispara fora do tracker (compõe com sendBeacon do client)
 - `src/lib/analytics/queries.ts` — queries do dashboard (kpis, daily timeseries, top properties, recent searches)
@@ -20,13 +21,16 @@
 - `src/lib/analytics/period.ts` — `Period` type (7d/30d/90d/12m) + util de cutoff
 
 ### App routes
+
 - `src/app/api/analytics/track/route.ts` — ingest público
 
 ### Componentes
+
 - `src/components/public/analytics-tracker.tsx` — Client component montado no layout público
 - `src/components/public/track-event.tsx` — pequeno wrapper "fire-and-forget" para chamadas inline (opcional)
 
 ### Atualizações
+
 - `src/app/(public)/layout.tsx` — incluir `<AnalyticsTracker />`
 - `src/app/(public)/imoveis/[slug]/page.tsx` — disparar `property_view` no client (componente `PropertyViewTracker`)
 - `src/app/(public)/imoveis/[slug]/whatsapp-cta.tsx` — disparar `contact_click` antes de seguir o link
@@ -35,21 +39,22 @@
 - `src/app/admin/(dashboard)/page.tsx` — substituir KPI placeholders por valores reais + gráfico + tabelas
 
 ### Dependências
+
 - `recharts` — instalar
 
 ---
 
 ## Tasks resumidas
 
-| #  | Task                                                          | Files                                         |
-| -- | ------------------------------------------------------------- | --------------------------------------------- |
-| 1  | Instalar `recharts`                                           | `package.json`                                |
-| 2  | bot-filter + period + track-client + server endpoint          | `lib/analytics/*` + `app/api/analytics/track` |
-| 3  | AnalyticsTracker (cookie + page_view) + integrar no layout    | `components/public/analytics-tracker.tsx`     |
-| 4  | Disparar property_view, contact_click, search_submit          | páginas existentes                            |
-| 5  | Queries do dashboard                                          | `lib/analytics/queries.ts`                    |
-| 6  | Dashboard com KPIs + gráfico + tabelas + seletor de período   | `admin/(dashboard)/page.tsx` + componentes    |
-| 7  | QA + build + commit                                           | -                                             |
+| #   | Task                                                        | Files                                         |
+| --- | ----------------------------------------------------------- | --------------------------------------------- |
+| 1   | Instalar `recharts`                                         | `package.json`                                |
+| 2   | bot-filter + period + track-client + server endpoint        | `lib/analytics/*` + `app/api/analytics/track` |
+| 3   | AnalyticsTracker (cookie + page_view) + integrar no layout  | `components/public/analytics-tracker.tsx`     |
+| 4   | Disparar property_view, contact_click, search_submit        | páginas existentes                            |
+| 5   | Queries do dashboard                                        | `lib/analytics/queries.ts`                    |
+| 6   | Dashboard com KPIs + gráfico + tabelas + seletor de período | `admin/(dashboard)/page.tsx` + componentes    |
+| 7   | QA + build + commit                                         | -                                             |
 
 ---
 
@@ -85,15 +90,15 @@ Pequeno: 60 req/min/session. Implementação simples in-memory por instância (s
 
 ### KPIs
 
-| KPI | SQL |
-|---|---|
-| Visitas totais | `count(*) WHERE event_type='page_view' AND occurred_at >= cutoff` |
-| Visitantes únicos | `count(DISTINCT session_id) WHERE occurred_at >= cutoff` |
-| Visualizações de imóveis | `count(*) WHERE event_type='property_view'` |
-| Cliques em contato | `count(*) WHERE event_type='contact_click'` |
-| Conversão | `clicks / property_views` (formatado %) |
-| Imóveis publicados | `count(*) FROM properties WHERE published_at IS NOT NULL` |
-| Imóveis em rascunho | `count(*) FROM properties WHERE published_at IS NULL` |
+| KPI                      | SQL                                                               |
+| ------------------------ | ----------------------------------------------------------------- |
+| Visitas totais           | `count(*) WHERE event_type='page_view' AND occurred_at >= cutoff` |
+| Visitantes únicos        | `count(DISTINCT session_id) WHERE occurred_at >= cutoff`          |
+| Visualizações de imóveis | `count(*) WHERE event_type='property_view'`                       |
+| Cliques em contato       | `count(*) WHERE event_type='contact_click'`                       |
+| Conversão                | `clicks / property_views` (formatado %)                           |
+| Imóveis publicados       | `count(*) FROM properties WHERE published_at IS NOT NULL`         |
+| Imóveis em rascunho      | `count(*) FROM properties WHERE published_at IS NULL`             |
 
 ### Gráfico de visitas
 

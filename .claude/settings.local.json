@@ -21,7 +21,19 @@
       "Bash(git -C \"C:/Users/guilh/OneDrive/Documents/BlackElephant/Projetos/imoby-whitelabel\" log --oneline -5)",
       "Bash(echo \"EXIT_CODE:$?\")",
       "Bash(node -e \"const p=require\\('./package.json'\\); console.log\\('deps:', Object.keys\\(p.dependencies||{}\\).join\\(', '\\)\\); console.log\\('devDeps:', Object.keys\\(p.devDependencies||{}\\).join\\(', '\\)\\);\")",
-      "Bash(git commit *)"
+      "Bash(git commit *)",
+      "Bash(npx shadcn@latest init --yes)",
+      "Bash(npx shadcn@latest init --help)",
+      "Bash(npx shadcn@latest init --defaults)",
+      "Bash(npx shadcn@latest init -b radix -p default-slate)",
+      "Bash(npx shadcn@latest init -b radix -p nova --yes)",
+      "Bash(npx shadcn@latest init -b radix -p nova --yes --force)",
+      "Bash(npx shadcn@latest info)",
+      "Bash(npx shadcn@latest add button --yes)",
+      "Bash(npx shadcn@latest add input label form card alert separator --yes)",
+      "Bash(npx shadcn@latest add toast --yes)",
+      "Bash(npx shadcn@latest add sonner --yes)",
+      "Bash(npm list *)"
     ]
   }
 }

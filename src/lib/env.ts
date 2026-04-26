@@ -21,7 +21,9 @@ export type ClientEnv = z.infer<typeof clientSchema>;
 export function parseServerEnv(source: Record<string, string | undefined>): ServerEnv {
   const result = serverSchema.safeParse(source);
   if (!result.success) {
-    const issues = result.error.issues.map((i) => `  - ${i.path.join('.')}: ${i.message}`).join('\n');
+    const issues = result.error.issues
+      .map((i) => `  - ${i.path.join('.')}: ${i.message}`)
+      .join('\n');
     throw new Error(`Invalid server environment variables:\n${issues}`);
   }
   return result.data;
@@ -30,7 +32,9 @@ export function parseServerEnv(source: Record<string, string | undefined>): Serv
 export function parseClientEnv(source: Record<string, string | undefined>): ClientEnv {
   const result = clientSchema.safeParse(source);
   if (!result.success) {
-    const issues = result.error.issues.map((i) => `  - ${i.path.join('.')}: ${i.message}`).join('\n');
+    const issues = result.error.issues
+      .map((i) => `  - ${i.path.join('.')}: ${i.message}`)
+      .join('\n');
     throw new Error(`Invalid client environment variables:\n${issues}`);
   }
   return result.data;

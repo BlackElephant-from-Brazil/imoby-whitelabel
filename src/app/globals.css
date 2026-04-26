@@ -2,73 +2,102 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/*
+ * Imoby Whitelabel design system.
+ *
+ * Site público: clean, minimalista, sofisticado, com toque feminino e luxury.
+ *   - Paleta warm cream + espresso + champagne accent
+ *   - Tipografia: Cormorant Garamond (display serif) + Inter (body)
+ *   - Bordas QUADRADAS (--radius-square = 0px) para cards/hero
+ *   - Sombras grandes flutuantes (--shadow-float)
+ *
+ * Painel admin: sóbrio, flat, minimalista. Bordas levemente arredondadas
+ *   (--radius = 4px) para conforto. Sombras discretas. Foco em densidade.
+ */
+
 :root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.129 0.042 264.695);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.129 0.042 264.695);
+  /* Surfaces */
+  --background: oklch(0.97 0.012 75); /* warm cream */
+  --foreground: oklch(0.18 0.012 50); /* espresso */
+  --card: oklch(1 0 0); /* pure white para flutuar sobre cream */
+  --card-foreground: oklch(0.18 0.012 50);
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.129 0.042 264.695);
-  --primary: oklch(0.208 0.042 265.755);
-  --primary-foreground: oklch(0.984 0.003 247.858);
-  --secondary: oklch(0.968 0.007 247.896);
-  --secondary-foreground: oklch(0.208 0.042 265.755);
-  --muted: oklch(0.968 0.007 247.896);
-  --muted-foreground: oklch(0.554 0.046 257.417);
-  --accent: oklch(0.968 0.007 247.896);
-  --accent-foreground: oklch(0.208 0.042 265.755);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.929 0.013 255.508);
-  --input: oklch(0.929 0.013 255.508);
-  --ring: oklch(0.704 0.04 256.788);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-  --radius: 0.625rem;
-  --sidebar: oklch(0.984 0.003 247.858);
-  --sidebar-foreground: oklch(0.129 0.042 264.695);
-  --sidebar-primary: oklch(0.208 0.042 265.755);
-  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-accent: oklch(0.968 0.007 247.896);
-  --sidebar-accent-foreground: oklch(0.208 0.042 265.755);
-  --sidebar-border: oklch(0.929 0.013 255.508);
-  --sidebar-ring: oklch(0.704 0.04 256.788);
+  --popover-foreground: oklch(0.18 0.012 50);
+
+  /* Brand */
+  --primary: oklch(0.28 0.022 55); /* deep espresso */
+  --primary-foreground: oklch(0.97 0.012 75);
+  --secondary: oklch(0.92 0.014 80); /* sand */
+  --secondary-foreground: oklch(0.28 0.022 55);
+
+  /* Mutes */
+  --muted: oklch(0.94 0.012 80); /* warm beige soft */
+  --muted-foreground: oklch(0.45 0.018 60); /* warm gray */
+
+  /* Accent feminino — champagne/rose gold */
+  --accent: oklch(0.78 0.045 65);
+  --accent-foreground: oklch(0.18 0.012 50);
+
+  --destructive: oklch(0.5 0.16 27); /* warm red */
+
+  /* Borders & inputs */
+  --border: oklch(0.88 0.012 75); /* soft taupe */
+  --input: oklch(0.92 0.014 80);
+  --ring: oklch(0.55 0.04 55); /* warm focus ring */
+
+  /* Charts (admin futuro) */
+  --chart-1: oklch(0.55 0.04 55);
+  --chart-2: oklch(0.68 0.045 65);
+  --chart-3: oklch(0.45 0.018 60);
+  --chart-4: oklch(0.78 0.045 65);
+  --chart-5: oklch(0.32 0.025 55);
+
+  /* Radius — admin default; site público usa rounded-none direto */
+  --radius: 0.25rem; /* 4px — admin */
+
+  /* Sidebar tokens (admin) */
+  --sidebar: oklch(0.99 0.005 75);
+  --sidebar-foreground: oklch(0.28 0.022 55);
+  --sidebar-primary: oklch(0.28 0.022 55);
+  --sidebar-primary-foreground: oklch(0.97 0.012 75);
+  --sidebar-accent: oklch(0.94 0.012 80);
+  --sidebar-accent-foreground: oklch(0.28 0.022 55);
+  --sidebar-border: oklch(0.88 0.012 75);
+  --sidebar-ring: oklch(0.55 0.04 55);
 }
 
 .dark {
-  --background: oklch(0.129 0.042 264.695);
-  --foreground: oklch(0.984 0.003 247.858);
-  --card: oklch(0.208 0.042 265.755);
-  --card-foreground: oklch(0.984 0.003 247.858);
-  --popover: oklch(0.208 0.042 265.755);
-  --popover-foreground: oklch(0.984 0.003 247.858);
-  --primary: oklch(0.929 0.013 255.508);
-  --primary-foreground: oklch(0.208 0.042 265.755);
-  --secondary: oklch(0.279 0.041 260.031);
-  --secondary-foreground: oklch(0.984 0.003 247.858);
-  --muted: oklch(0.279 0.041 260.031);
-  --muted-foreground: oklch(0.704 0.04 256.788);
-  --accent: oklch(0.279 0.041 260.031);
-  --accent-foreground: oklch(0.984 0.003 247.858);
-  --destructive: oklch(0.704 0.191 22.216);
+  --background: oklch(0.16 0.012 50);
+  --foreground: oklch(0.95 0.008 75);
+  --card: oklch(0.2 0.014 55);
+  --card-foreground: oklch(0.95 0.008 75);
+  --popover: oklch(0.2 0.014 55);
+  --popover-foreground: oklch(0.95 0.008 75);
+  --primary: oklch(0.85 0.04 65);
+  --primary-foreground: oklch(0.16 0.012 50);
+  --secondary: oklch(0.26 0.018 55);
+  --secondary-foreground: oklch(0.95 0.008 75);
+  --muted: oklch(0.24 0.016 55);
+  --muted-foreground: oklch(0.7 0.018 65);
+  --accent: oklch(0.62 0.055 65);
+  --accent-foreground: oklch(0.16 0.012 50);
+  --destructive: oklch(0.62 0.18 27);
   --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.551 0.027 264.364);
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.208 0.042 265.755);
-  --sidebar-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-accent: oklch(0.279 0.041 260.031);
-  --sidebar-accent-foreground: oklch(0.984 0.003 247.858);
+  --input: oklch(1 0 0 / 12%);
+  --ring: oklch(0.65 0.045 65);
+  --chart-1: oklch(0.62 0.055 65);
+  --chart-2: oklch(0.78 0.045 65);
+  --chart-3: oklch(0.55 0.04 55);
+  --chart-4: oklch(0.85 0.04 65);
+  --chart-5: oklch(0.45 0.025 55);
+  --sidebar: oklch(0.18 0.014 55);
+  --sidebar-foreground: oklch(0.95 0.008 75);
+  --sidebar-primary: oklch(0.85 0.04 65);
+  --sidebar-primary-foreground: oklch(0.16 0.012 50);
+  --sidebar-accent: oklch(0.24 0.016 55);
+  --sidebar-accent-foreground: oklch(0.95 0.008 75);
   --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.551 0.027 264.364);
+  --sidebar-ring: oklch(0.65 0.045 65);
 }
 
 @theme inline {
@@ -95,9 +124,9 @@
   --color-chart-3: var(--chart-3);
   --color-chart-4: var(--chart-4);
   --color-chart-5: var(--chart-5);
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
+  --radius-sm: calc(var(--radius) - 2px);
+  --radius-md: var(--radius);
+  --radius-lg: calc(var(--radius) + 2px);
   --radius-xl: calc(var(--radius) + 4px);
   --color-sidebar: var(--sidebar);
   --color-sidebar-foreground: var(--sidebar-foreground);
@@ -107,8 +136,17 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+
+  /* Tipografia: display serif para hero/headlines, sans para corpo */
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-display), 'Cormorant Garamond', ui-serif, serif;
+  --font-display: var(--font-display), 'Cormorant Garamond', ui-serif, serif;
+
+  /* Sombras editoriais — para o site público sentir-se "luxury" */
+  --shadow-soft: 0 2px 4px -2px rgb(0 0 0 / 0.04), 0 4px 12px -4px rgb(0 0 0 / 0.06);
+  --shadow-float: 0 30px 60px -15px rgb(28 22 18 / 0.18), 0 10px 24px -8px rgb(28 22 18 / 0.1);
+  --shadow-float-lg:
+    0 50px 100px -20px rgb(28 22 18 / 0.22), 0 16px 32px -10px rgb(28 22 18 / 0.12);
 }
 
 @layer base {
@@ -117,5 +155,54 @@
   }
   body {
     @apply bg-background text-foreground;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11', 'ss01';
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Display: serif refinado, tracking estreito, peso médio */
+  .font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.015em;
+  }
+
+  /* Headlines hero massive (clamp responsivo) */
+  .text-display-1 {
+    font-family: var(--font-display);
+    font-size: clamp(2.75rem, 7vw, 6rem);
+    line-height: 1.02;
+    letter-spacing: -0.025em;
+    font-weight: 400;
+  }
+
+  .text-display-2 {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 4.5vw, 3.5rem);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    font-weight: 400;
+  }
+
+  /* Eyebrow / kicker: uppercase, letter-spacing largo, tamanho pequeno */
+  .text-eyebrow {
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted-foreground);
+  }
+}
+
+/* Utility classes pro design system */
+@layer utilities {
+  .shadow-soft {
+    box-shadow: var(--shadow-soft);
+  }
+  .shadow-float {
+    box-shadow: var(--shadow-float);
+  }
+  .shadow-float-lg {
+    box-shadow: var(--shadow-float-lg);
   }
 }

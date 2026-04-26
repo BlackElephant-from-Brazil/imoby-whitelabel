@@ -1,25 +1,59 @@
+import Image from 'next/image';
 import { getSiteSettings } from '@/lib/site-settings/get-site-settings';
+import { getActiveHeroSlides } from '@/lib/hero-slides/get-hero-slides';
+import { publicStorageUrl } from '@/lib/storage/public-url';
+import { HeroCarousel } from '@/components/public/hero-carousel';
+import { PublicMarkdown } from '@/components/public/markdown';
 
 export default async function HomePage() {
-  const settings = await getSiteSettings();
+  const [settings, slides] = await Promise.all([getSiteSettings(), getActiveHeroSlides()]);
+
   const headline = settings.hero_title || 'Imóveis selecionados,\nencontrados com calma.';
   const subline =
     settings.hero_subtitle ||
     'Curadoria de propriedades para morar, investir e descansar. Cada imóvel é apresentado com tempo e cuidado.';
 
+  const carouselSlides = slides.map((s) => ({
+    id: s.id,
+    src: publicStorageUrl('site', s.image_path),
+    alt: s.alt_text || 'Imagem do carrossel',
+  }));
+
   return (
     <div className="bg-background">
       {/* Hero */}
-      <section className="relative">
-        <div className="mx-auto max-w-7xl px-6 pt-24 pb-32 lg:px-10 lg:pt-36 lg:pb-44">
-          <p className="text-eyebrow mb-8">Imobiliária boutique</p>
-          <h1 className="text-display-1 text-foreground max-w-5xl whitespace-pre-line">
-            {headline}
-          </h1>
-          <p className="text-foreground/70 mt-10 max-w-2xl text-lg leading-relaxed">{subline}</p>
-        </div>
+      <section className="relative isolate min-h-[640px] overflow-hidden lg:min-h-[760px]">
+        <HeroCarousel slides={carouselSlides} />
 
-        {/* Filtro placeholder flutuante (será preenchido nos próximos planos) */}
+        <div
+          className={
+            carouselSlides.length > 0
+              ? 'relative z-10 mx-auto flex h-full min-h-[640px] max-w-7xl flex-col justify-end px-6 pt-32 pb-32 text-white lg:min-h-[760px] lg:px-10 lg:pb-44'
+              : 'text-foreground relative z-10 mx-auto max-w-7xl px-6 pt-24 pb-32 lg:px-10 lg:pt-36 lg:pb-44'
+          }
+        >
+          <p
+            className={
+              carouselSlides.length > 0 ? 'text-eyebrow mb-8 !text-white/80' : 'text-eyebrow mb-8'
+            }
+          >
+            Imobiliária boutique
+          </p>
+          <h1 className="text-display-1 max-w-5xl whitespace-pre-line">{headline}</h1>
+          <p
+            className={
+              carouselSlides.length > 0
+                ? 'mt-8 max-w-2xl text-lg leading-relaxed text-white/85'
+                : 'text-foreground/70 mt-10 max-w-2xl text-lg leading-relaxed'
+            }
+          >
+            {subline}
+          </p>
+        </div>
+      </section>
+
+      {/* Filter card flutuante (será conectado no Plano 3) */}
+      <section className="bg-background">
         <div className="mx-auto max-w-7xl px-6 lg:px-10">
           <div className="bg-card shadow-float relative -mt-12 grid gap-6 p-10 md:grid-cols-3 lg:gap-10 lg:p-12">
             <div>
@@ -48,10 +82,25 @@ export default async function HomePage() {
             </h2>
           </div>
           <div className="lg:col-span-7">
-            <p className="text-foreground/75 text-lg leading-relaxed">
-              {settings.about_body ||
-                'Acreditamos que escolher um imóvel é uma decisão que merece tempo e clareza. Cuidamos de cada detalhe para que você encontre não só um endereço, mas um lugar que faça sentido.'}
-            </p>
+            {settings.about_image_path && (
+              <div className="bg-muted shadow-soft relative mb-10 aspect-[4/5] max-w-md overflow-hidden">
+                <Image
+                  src={publicStorageUrl('site', settings.about_image_path)}
+                  alt={settings.about_title || 'Sobre nós'}
+                  fill
+                  sizes="(max-width: 768px) 100vw, 480px"
+                  className="object-cover"
+                  unoptimized
+                />
+              </div>
+            )}
+            {settings.about_body ? (
+              <PublicMarkdown>{settings.about_body}</PublicMarkdown>
+            ) : (
+              <p className="text-foreground/75 text-lg leading-relaxed">
+                Acreditamos que escolher um imóvel é uma decisão que merece tempo e clareza.
+              </p>
+            )}
           </div>
         </div>
       </section>

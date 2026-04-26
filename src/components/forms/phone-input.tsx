@@ -15,14 +15,7 @@ type Props = {
   className?: string;
 };
 
-export function PhoneInput({
-  name,
-  defaultValue,
-  id,
-  placeholder,
-  required,
-  className,
-}: Props) {
+export function PhoneInput({ name, defaultValue, id, placeholder, required, className }: Props) {
   const [display, setDisplay] = useState(fromE164BR(defaultValue));
   const e164 = toE164BR(display);
 

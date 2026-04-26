@@ -8,12 +8,7 @@ type Props = React.ComponentProps<typeof Button> & {
   pendingLabel?: string;
 };
 
-export function SubmitButton({
-  pendingLabel = 'Salvando…',
-  children,
-  className,
-  ...rest
-}: Props) {
+export function SubmitButton({ pendingLabel = 'Salvando…', children, className, ...rest }: Props) {
   const { pending } = useFormStatus();
   return (
     <Button

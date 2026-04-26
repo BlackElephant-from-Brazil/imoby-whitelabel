@@ -13,10 +13,12 @@
 ## File Structure
 
 ### Novas dependências
+
 - `@dnd-kit/core`, `@dnd-kit/sortable`, `@dnd-kit/utilities` — reorder do carrossel + galeria de fotos (Plano 3)
 - `embla-carousel-react` — carrossel da home
 
 ### Bibliotecas
+
 - `src/lib/format/brl.ts` — máscara/format BRL
 - `src/lib/format/phone.ts` — máscara BR + E.164
 - `src/lib/format/url.ts` — sanitize/validate URL
@@ -27,6 +29,7 @@
 - `src/lib/storage/upload-action.ts` — Server Action genérica de upload (recebe FormData, retorna path)
 
 ### Componentes admin compartilhados (`src/components/forms/`)
+
 - `field-shell.tsx` — wrapper Label + Input + helper + error
 - `submit-button.tsx` — botão com pending state via useFormStatus
 - `feedback-banner.tsx` — banner success/error
@@ -38,6 +41,7 @@
 - `sortable-list.tsx` — wrapper @dnd-kit reutilizável
 
 ### App routes
+
 - `src/app/admin/(dashboard)/conteudo/layout.tsx` — sub-layout com tabs (Hero / Sobre / Empresa / Redes / SEO)
 - `src/app/admin/(dashboard)/conteudo/hero/page.tsx`
 - `src/app/admin/(dashboard)/conteudo/sobre/page.tsx`
@@ -49,11 +53,13 @@
 - `src/app/admin/(dashboard)/carrossel/slide-list.tsx` — client component sortable
 
 ### Site público (integração)
+
 - `src/components/public/hero-carousel.tsx` — embla autoplay 5s + fade, sobreposição da headline
 - `src/components/public/markdown.tsx` — renderer markdown com classes typography
 - `src/app/(public)/page.tsx` — atualizado para consumir slides + dados reais
 
 ### Testes
+
 - `tests/lib/format/brl.test.ts`
 - `tests/lib/format/phone.test.ts`
 
@@ -61,30 +67,30 @@
 
 ## Tasks resumidas
 
-| # | Task | Files | Type |
-|---|---|---|---|
-| 1 | Instalar deps `@dnd-kit/*` + `embla-carousel-react` | `package.json` | mecânica |
-| 2 | Helpers de formato (TDD: BRL + phone) | `lib/format/*` + tests | TDD |
-| 3 | Schemas zod compartilhados de site_settings | `lib/site-settings/schemas.ts` | código |
-| 4 | Server Actions de site_settings (5 actions) | `lib/site-settings/actions.ts` | código |
-| 5 | Server Action de upload genérico | `lib/storage/upload-action.ts` | código |
-| 6 | Componentes form base (FieldShell, SubmitButton, FeedbackBanner) | `components/forms/*` | código |
-| 7 | Componente ImageUploader (single) | `components/forms/image-uploader.tsx` | código |
-| 8 | Componente MarkdownArea | `components/forms/markdown-area.tsx` | código |
-| 9 | Componentes MoneyInput + PhoneInput | `components/forms/{money,phone}-input.tsx` | código |
-| 10 | Sub-layout `/admin/conteudo` com tabs | `admin/(dashboard)/conteudo/layout.tsx` + redirect | código |
-| 11 | Página `/admin/conteudo/hero` | `conteudo/hero/page.tsx` + form client | código |
-| 12 | Página `/admin/conteudo/sobre` | `conteudo/sobre/page.tsx` + form client (markdown + image) | código |
-| 13 | Página `/admin/conteudo/empresa` | `conteudo/empresa/page.tsx` + form client (phone, logo) | código |
-| 14 | Página `/admin/conteudo/redes-sociais` | `conteudo/redes-sociais/page.tsx` + form client | código |
-| 15 | Página `/admin/conteudo/seo` | `conteudo/seo/page.tsx` + form client | código |
-| 16 | Server Actions hero_slides (CRUD + reorder) | `lib/hero-slides/actions.ts` + `get-hero-slides.ts` | código |
-| 17 | Componente SortableList (@dnd-kit) | `components/forms/sortable-list.tsx` | código |
-| 18 | Página `/admin/carrossel` (lista + add modal + reorder) | `admin/(dashboard)/carrossel/*` | código |
-| 19 | Componente HeroCarousel (embla, autoplay 5s) | `components/public/hero-carousel.tsx` | código |
-| 20 | Componente Markdown renderer | `components/public/markdown.tsx` | código |
-| 21 | Atualizar home pública com slides reais + sobre markdown | `app/(public)/page.tsx` | código |
-| 22 | Build + checks finais + commit | - | QA |
+| #   | Task                                                             | Files                                                      | Type     |
+| --- | ---------------------------------------------------------------- | ---------------------------------------------------------- | -------- |
+| 1   | Instalar deps `@dnd-kit/*` + `embla-carousel-react`              | `package.json`                                             | mecânica |
+| 2   | Helpers de formato (TDD: BRL + phone)                            | `lib/format/*` + tests                                     | TDD      |
+| 3   | Schemas zod compartilhados de site_settings                      | `lib/site-settings/schemas.ts`                             | código   |
+| 4   | Server Actions de site_settings (5 actions)                      | `lib/site-settings/actions.ts`                             | código   |
+| 5   | Server Action de upload genérico                                 | `lib/storage/upload-action.ts`                             | código   |
+| 6   | Componentes form base (FieldShell, SubmitButton, FeedbackBanner) | `components/forms/*`                                       | código   |
+| 7   | Componente ImageUploader (single)                                | `components/forms/image-uploader.tsx`                      | código   |
+| 8   | Componente MarkdownArea                                          | `components/forms/markdown-area.tsx`                       | código   |
+| 9   | Componentes MoneyInput + PhoneInput                              | `components/forms/{money,phone}-input.tsx`                 | código   |
+| 10  | Sub-layout `/admin/conteudo` com tabs                            | `admin/(dashboard)/conteudo/layout.tsx` + redirect         | código   |
+| 11  | Página `/admin/conteudo/hero`                                    | `conteudo/hero/page.tsx` + form client                     | código   |
+| 12  | Página `/admin/conteudo/sobre`                                   | `conteudo/sobre/page.tsx` + form client (markdown + image) | código   |
+| 13  | Página `/admin/conteudo/empresa`                                 | `conteudo/empresa/page.tsx` + form client (phone, logo)    | código   |
+| 14  | Página `/admin/conteudo/redes-sociais`                           | `conteudo/redes-sociais/page.tsx` + form client            | código   |
+| 15  | Página `/admin/conteudo/seo`                                     | `conteudo/seo/page.tsx` + form client                      | código   |
+| 16  | Server Actions hero_slides (CRUD + reorder)                      | `lib/hero-slides/actions.ts` + `get-hero-slides.ts`        | código   |
+| 17  | Componente SortableList (@dnd-kit)                               | `components/forms/sortable-list.tsx`                       | código   |
+| 18  | Página `/admin/carrossel` (lista + add modal + reorder)          | `admin/(dashboard)/carrossel/*`                            | código   |
+| 19  | Componente HeroCarousel (embla, autoplay 5s)                     | `components/public/hero-carousel.tsx`                      | código   |
+| 20  | Componente Markdown renderer                                     | `components/public/markdown.tsx`                           | código   |
+| 21  | Atualizar home pública com slides reais + sobre markdown         | `app/(public)/page.tsx`                                    | código   |
+| 22  | Build + checks finais + commit                                   | -                                                          | QA       |
 
 ---
 

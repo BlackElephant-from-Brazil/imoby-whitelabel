@@ -5,13 +5,7 @@ import { z } from 'zod';
 import { requireAdmin } from '@/lib/auth/require-admin';
 import { getSupabaseServiceRole } from '@/lib/supabase/service-role';
 import type { Database } from '@/lib/supabase/types';
-import {
-  aboutSchema,
-  companySchema,
-  heroSchema,
-  seoSchema,
-  socialSchema,
-} from './schemas';
+import { aboutSchema, companySchema, heroSchema, seoSchema, socialSchema } from './schemas';
 
 type SiteSettingsUpdate = Database['public']['Tables']['site_settings']['Update'];
 
@@ -56,10 +50,7 @@ export async function updateAbout(_prev: ActionState, formData: FormData): Promi
   return updateSiteSettings(parsed.data);
 }
 
-export async function updateCompany(
-  _prev: ActionState,
-  formData: FormData,
-): Promise<ActionState> {
+export async function updateCompany(_prev: ActionState, formData: FormData): Promise<ActionState> {
   await requireAdmin();
   const parsed = companySchema.safeParse(
     pickFormFields(formData, [
@@ -77,10 +68,7 @@ export async function updateCompany(
   return updateSiteSettings(parsed.data);
 }
 
-export async function updateSocial(
-  _prev: ActionState,
-  formData: FormData,
-): Promise<ActionState> {
+export async function updateSocial(_prev: ActionState, formData: FormData): Promise<ActionState> {
   await requireAdmin();
   const parsed = socialSchema.safeParse(
     pickFormFields(formData, [

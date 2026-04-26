@@ -1,5 +1,7 @@
 import type { Metadata } from 'next';
 import { Inter, Cormorant_Garamond } from 'next/font/google';
+import { getSiteSettings } from '@/lib/site-settings/get-site-settings';
+import { publicStorageUrl } from '@/lib/storage/public-url';
 import './globals.css';
 
 const inter = Inter({
@@ -15,10 +17,21 @@ const display = Cormorant_Garamond({
   display: 'swap',
 });
 
-export const metadata: Metadata = {
-  title: 'Imoby',
-  description: 'CMS imobiliário',
-};
+export async function generateMetadata(): Promise<Metadata> {
+  try {
+    const settings = await getSiteSettings();
+    const title = settings.meta_title || settings.company_name || 'Imoby';
+    const description =
+      settings.meta_description ||
+      'Imobiliária boutique. Curadoria de imóveis para alugar e comprar.';
+    const icons = settings.favicon_path
+      ? { icon: publicStorageUrl('site', settings.favicon_path) }
+      : undefined;
+    return { title, description, icons };
+  } catch {
+    return { title: 'Imoby', description: 'CMS imobiliário' };
+  }
+}
 
 export default function RootLayout({
   children,

@@ -43,7 +43,7 @@ export function MarkdownArea({
           value={value}
           onChange={(e) => setValue(e.target.value)}
           placeholder={placeholder}
-          className="font-sans focus-visible:outline-ring/30 w-full resize-y bg-transparent p-3 text-sm leading-relaxed focus-visible:outline-2"
+          className="focus-visible:outline-ring/30 w-full resize-y bg-transparent p-3 font-sans text-sm leading-relaxed focus-visible:outline-2"
         />
       ) : (
         <>

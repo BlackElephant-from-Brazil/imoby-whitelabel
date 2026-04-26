@@ -1,5 +1,11 @@
 import { z } from 'zod';
-import { ALL_AMENITIES, ALL_CATEGORIES, ALL_STATUSES, ALL_TYPES, TYPES_BY_CATEGORY } from './constants';
+import {
+  ALL_AMENITIES,
+  ALL_CATEGORIES,
+  ALL_STATUSES,
+  ALL_TYPES,
+  TYPES_BY_CATEGORY,
+} from './constants';
 import type { PropertyCategory, PropertyType } from '@/lib/supabase/types';
 
 const optionalString = z
@@ -18,12 +24,10 @@ const optionalNumber = z
     return Number.isFinite(n) ? n : null;
   });
 
-const requiredNonNegativeInt = z
-  .union([z.string(), z.number()])
-  .transform((v): number => {
-    const n = typeof v === 'number' ? v : Number(v);
-    return Number.isFinite(n) && n >= 0 ? Math.floor(n) : 0;
-  });
+const requiredNonNegativeInt = z.union([z.string(), z.number()]).transform((v): number => {
+  const n = typeof v === 'number' ? v : Number(v);
+  return Number.isFinite(n) && n >= 0 ? Math.floor(n) : 0;
+});
 
 const booleanFromForm = z
   .union([z.boolean(), z.string()])
@@ -44,9 +48,9 @@ export const propertySchema = z
     description: z.string().trim().max(20000).optional().default(''),
     category: z.enum(ALL_CATEGORIES as [PropertyCategory, ...PropertyCategory[]]),
     type: z.enum(ALL_TYPES as [PropertyType, ...PropertyType[]]),
-    status: z.enum(ALL_STATUSES as [(typeof ALL_STATUSES)[number], ...typeof ALL_STATUSES]).default(
-      'available',
-    ),
+    status: z
+      .enum(ALL_STATUSES as [(typeof ALL_STATUSES)[number], ...typeof ALL_STATUSES])
+      .default('available'),
 
     // Commercial
     for_rent: booleanFromForm,
@@ -84,7 +88,9 @@ export const propertySchema = z
     publish: booleanFromForm,
 
     // Amenities
-    amenities: z.array(z.enum(ALL_AMENITIES as [(typeof ALL_AMENITIES)[number], ...typeof ALL_AMENITIES])).default([]),
+    amenities: z
+      .array(z.enum(ALL_AMENITIES as [(typeof ALL_AMENITIES)[number], ...typeof ALL_AMENITIES]))
+      .default([]),
 
     // Images (sorted in array order; flag is_cover at most once)
     images: z.array(propertyImageSchema).default([]),

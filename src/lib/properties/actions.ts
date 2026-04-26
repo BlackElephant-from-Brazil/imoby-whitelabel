@@ -41,9 +41,16 @@ export async function savePropertyAction(input: PropertyInput): Promise<SaveProp
 
   // 2. Compute is_main_featured uniqueness: clear prior main if marking this one.
   if (data.is_main_featured) {
-    const filter = data.id ? sb.from('properties').update({ is_main_featured: false }).eq('is_main_featured', true).neq('id', data.id) : sb.from('properties').update({ is_main_featured: false }).eq('is_main_featured', true);
+    const filter = data.id
+      ? sb
+          .from('properties')
+          .update({ is_main_featured: false })
+          .eq('is_main_featured', true)
+          .neq('id', data.id)
+      : sb.from('properties').update({ is_main_featured: false }).eq('is_main_featured', true);
     const { error: clearErr } = await filter;
-    if (clearErr) return { ok: false, error: 'Falha ao atualizar destaque principal: ' + clearErr.message };
+    if (clearErr)
+      return { ok: false, error: 'Falha ao atualizar destaque principal: ' + clearErr.message };
   }
 
   // 3. Insert or update properties row.
@@ -127,17 +134,12 @@ export async function savePropertyAction(input: PropertyInput): Promise<SaveProp
     await sb.from('property_images').delete().in('id', ids);
     // Best-effort: clean up storage for removed images.
     const driver = getStorageDriver();
-    await Promise.allSettled(
-      toRemove.map((r) => driver.delete('properties', r.storage_path)),
-    );
+    await Promise.allSettled(toRemove.map((r) => driver.delete('properties', r.storage_path)));
   }
   // Determine which incoming images are new vs existing (by storage_path).
   const existingByPath = new Map((existingImages ?? []).map((img) => [img.storage_path, img.id]));
   // Clear is_cover on all so we can set the new one cleanly.
-  await sb
-    .from('property_images')
-    .update({ is_cover: false })
-    .eq('property_id', propertyId);
+  await sb.from('property_images').update({ is_cover: false }).eq('property_id', propertyId);
   for (let idx = 0; idx < data.images.length; idx++) {
     const img = data.images[idx];
     const patch = {
@@ -194,9 +196,7 @@ export async function deletePropertyAction(id: string) {
   if (error) throw error;
   if (images && images.length > 0) {
     const driver = getStorageDriver();
-    await Promise.allSettled(
-      images.map((img) => driver.delete('properties', img.storage_path)),
-    );
+    await Promise.allSettled(images.map((img) => driver.delete('properties', img.storage_path)));
   }
   revalidatePath('/admin/imoveis');
   revalidatePath('/');
@@ -206,10 +206,7 @@ export async function deletePropertyAction(id: string) {
 export async function toggleFeaturedAction(id: string, isFeatured: boolean) {
   await requireAdmin();
   const sb = getSupabaseServiceRole();
-  const { error } = await sb
-    .from('properties')
-    .update({ is_featured: isFeatured })
-    .eq('id', id);
+  const { error } = await sb.from('properties').update({ is_featured: isFeatured }).eq('id', id);
   if (error) throw error;
   revalidatePath('/admin/imoveis');
   revalidatePath('/');

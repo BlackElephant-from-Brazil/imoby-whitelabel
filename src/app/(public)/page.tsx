@@ -1,12 +1,22 @@
+import Link from 'next/link';
 import Image from 'next/image';
+import { ArrowRight } from 'lucide-react';
 import { getSiteSettings } from '@/lib/site-settings/get-site-settings';
 import { getActiveHeroSlides } from '@/lib/hero-slides/get-hero-slides';
+import { getFeaturedProperties, getMainFeaturedProperty } from '@/lib/properties/queries';
 import { publicStorageUrl } from '@/lib/storage/public-url';
 import { HeroCarousel } from '@/components/public/hero-carousel';
 import { PublicMarkdown } from '@/components/public/markdown';
+import { PropertyCard } from '@/components/public/property-card';
 
 export default async function HomePage() {
-  const [settings, slides] = await Promise.all([getSiteSettings(), getActiveHeroSlides()]);
+  const [settings, slides, rentFeatured, saleFeatured, mainFeatured] = await Promise.all([
+    getSiteSettings(),
+    getActiveHeroSlides(),
+    getFeaturedProperties('rent', 6),
+    getFeaturedProperties('sale', 6),
+    getMainFeaturedProperty(),
+  ]);
 
   const headline = settings.hero_title || 'Imóveis selecionados,\nencontrados com calma.';
   const subline =
@@ -18,6 +28,7 @@ export default async function HomePage() {
     src: publicStorageUrl('site', s.image_path),
     alt: s.alt_text || 'Imagem do carrossel',
   }));
+  const hasCarousel = carouselSlides.length > 0;
 
   return (
     <div className="bg-background">
@@ -27,22 +38,18 @@ export default async function HomePage() {
 
         <div
           className={
-            carouselSlides.length > 0
+            hasCarousel
               ? 'relative z-10 mx-auto flex h-full min-h-[640px] max-w-7xl flex-col justify-end px-6 pt-32 pb-32 text-white lg:min-h-[760px] lg:px-10 lg:pb-44'
               : 'text-foreground relative z-10 mx-auto max-w-7xl px-6 pt-24 pb-32 lg:px-10 lg:pt-36 lg:pb-44'
           }
         >
-          <p
-            className={
-              carouselSlides.length > 0 ? 'text-eyebrow mb-8 !text-white/80' : 'text-eyebrow mb-8'
-            }
-          >
+          <p className={hasCarousel ? 'text-eyebrow mb-8 !text-white/80' : 'text-eyebrow mb-8'}>
             Imobiliária boutique
           </p>
           <h1 className="text-display-1 max-w-5xl whitespace-pre-line">{headline}</h1>
           <p
             className={
-              carouselSlides.length > 0
+              hasCarousel
                 ? 'mt-8 max-w-2xl text-lg leading-relaxed text-white/85'
                 : 'text-foreground/70 mt-10 max-w-2xl text-lg leading-relaxed'
             }
@@ -52,7 +59,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* Filter card flutuante (será conectado no Plano 3) */}
+      {/* Filtros (placeholder até Plano 4) */}
       <section className="bg-background">
         <div className="mx-auto max-w-7xl px-6 lg:px-10">
           <div className="bg-card shadow-float relative -mt-12 grid gap-6 p-10 md:grid-cols-3 lg:gap-10 lg:p-12">
@@ -71,6 +78,26 @@ export default async function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* Destaques Aluguel */}
+      {rentFeatured.length > 0 && (
+        <FeaturedSection
+          eyebrow="Para alugar"
+          title="Selecionados para alugar."
+          properties={rentFeatured}
+          ctaHref="/imoveis?finalidade=alugar"
+        />
+      )}
+
+      {/* Destaques Venda */}
+      {saleFeatured.length > 0 && (
+        <FeaturedSection
+          eyebrow="Para comprar"
+          title="Selecionados para venda."
+          properties={saleFeatured}
+          ctaHref="/imoveis?finalidade=comprar"
+        />
+      )}
 
       {/* Sobre */}
       <section id="sobre" className="border-border/60 border-t">
@@ -105,28 +132,53 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* Placeholder de imóveis em destaque (Plano 4) */}
-      <section className="bg-muted/40 border-border/60 border-t">
-        <div className="mx-auto max-w-7xl px-6 py-24 lg:px-10 lg:py-32">
-          <p className="text-eyebrow mb-4">Em destaque</p>
-          <h2 className="text-display-2 text-foreground mb-12">A seleção desta semana.</h2>
-          <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-            {[1, 2, 3].map((i) => (
-              <div
-                key={i}
-                className="bg-card shadow-soft hover:shadow-float aspect-[4/5] transition-shadow duration-300"
-              >
-                <div className="text-foreground/30 flex h-full items-center justify-center text-sm">
-                  Imóvel {i}
-                </div>
-              </div>
-            ))}
+      {/* Imóvel principal em destaque */}
+      {mainFeatured && (
+        <section className="bg-muted/40 border-border/60 border-t">
+          <div className="mx-auto max-w-7xl px-6 py-24 lg:px-10 lg:py-32">
+            <p className="text-eyebrow mb-4">Em foco</p>
+            <h2 className="text-display-2 text-foreground mb-12">A escolha do mês.</h2>
+            <PropertyCard property={mainFeatured} variant="main" />
           </div>
-          <p className="text-foreground/50 mt-12 text-sm italic">
-            Catálogo de imóveis disponível em breve.
-          </p>
-        </div>
-      </section>
+        </section>
+      )}
     </div>
+  );
+}
+
+function FeaturedSection({
+  eyebrow,
+  title,
+  properties,
+  ctaHref,
+}: {
+  eyebrow: string;
+  title: string;
+  properties: Awaited<ReturnType<typeof getFeaturedProperties>>;
+  ctaHref: string;
+}) {
+  return (
+    <section className="border-border/60 border-t">
+      <div className="mx-auto max-w-7xl px-6 py-24 lg:px-10 lg:py-32">
+        <div className="mb-12 flex flex-wrap items-end justify-between gap-6">
+          <div>
+            <p className="text-eyebrow mb-4">{eyebrow}</p>
+            <h2 className="text-display-2 text-foreground">{title}</h2>
+          </div>
+          <Link
+            href={ctaHref}
+            className="text-foreground hover:text-foreground/70 inline-flex items-center gap-2 text-xs font-medium tracking-[0.18em] uppercase"
+          >
+            Ver todos
+            <ArrowRight className="h-3.5 w-3.5" />
+          </Link>
+        </div>
+        <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+          {properties.slice(0, 6).map((p) => (
+            <PropertyCard key={p.id} property={p} />
+          ))}
+        </div>
+      </div>
+    </section>
   );
 }

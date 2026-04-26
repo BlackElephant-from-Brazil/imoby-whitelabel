@@ -13,6 +13,7 @@
 ## File Structure
 
 ### Bibliotecas
+
 - `src/lib/places/normalize.ts` — normalize names (NFD + lowercase + sem acentos)
 - `src/lib/places/extract.ts` — extrai address_components do Google Places
 - `src/lib/places/types.ts` — tipo PlacesDetails compartilhado
@@ -26,6 +27,7 @@
 - `src/lib/properties/constants.ts` — labels pt-BR de tipos, categorias, status, amenities
 
 ### App routes
+
 - `src/app/admin/api/places/autocomplete/route.ts` — proxy Google Places autocomplete
 - `src/app/admin/api/places/details/route.ts` — proxy Google Place Details
 - `src/app/admin/(dashboard)/imoveis/page.tsx` — lista de imóveis
@@ -37,10 +39,12 @@
 - `src/app/admin/(dashboard)/imoveis/[id]/places-autocomplete.tsx` — input com Google Places + fallback
 
 ### Site público (integração mínima neste plano)
+
 - `src/app/(public)/page.tsx` — destaques de aluguel/venda + main_featured (substituindo placeholders)
 - Componente `src/components/public/property-card.tsx`
 
 ### Testes
+
 - `tests/lib/places/normalize.test.ts`
 - `tests/lib/places/extract.test.ts`
 - `tests/lib/properties/slug.test.ts`
@@ -49,25 +53,25 @@
 
 ## Tasks resumidas
 
-| #   | Task                                                     | Files                                                 | Type     |
-| --- | -------------------------------------------------------- | ----------------------------------------------------- | -------- |
-| 1   | normalize.ts (TDD)                                       | `lib/places/normalize.ts` + test                      | TDD      |
-| 2   | extract.ts (TDD) — Google address_components → struct    | `lib/places/extract.ts` + test                        | TDD      |
-| 3   | upsertCity / upsertNeighborhood                          | `lib/locations/upsert.ts`                             | código   |
-| 4   | properties/schemas + types + constants                   | `lib/properties/{schemas,types,constants}.ts`         | código   |
-| 5   | properties/slug (TDD)                                    | `lib/properties/slug.ts` + test                       | TDD      |
-| 6   | properties/queries (list/get com filtros admin/público)  | `lib/properties/queries.ts`                           | código   |
-| 7   | properties/actions (saveProperty + delete/archive/publish/featured) | `lib/properties/actions.ts`                | código   |
-| 8   | proxy Places autocomplete + details (fallback graceful)  | `app/admin/api/places/{autocomplete,details}/route.ts`| código   |
-| 9   | PlacesAutocompleteInput com fallback manual              | `imoveis/[id]/places-autocomplete.tsx`                | código   |
-| 10  | Lista de imóveis admin (tabela + filtros)                | `imoveis/page.tsx` + `property-list.tsx`              | código   |
-| 11  | Página /admin/imoveis/novo                               | `imoveis/novo/page.tsx`                               | código   |
-| 12  | Página /admin/imoveis/[id]                               | `imoveis/[id]/page.tsx`                               | código   |
-| 13  | Form multi-tab (Identificação, Comercial, Características, Endereço, Comodidades, Fotos, Exibição) | `imoveis/[id]/property-form.tsx` | código |
-| 14  | PhotoManager (galeria sortable + cover + delete)         | `imoveis/[id]/photo-manager.tsx`                      | código   |
-| 15  | PropertyCard público                                     | `components/public/property-card.tsx`                 | código   |
-| 16  | Integração home: substituir placeholders por destaques reais | `app/(public)/page.tsx`                           | código   |
-| 17  | QA + build + commit                                      | -                                                     | QA       |
+| #   | Task                                                                                               | Files                                                  | Type   |
+| --- | -------------------------------------------------------------------------------------------------- | ------------------------------------------------------ | ------ |
+| 1   | normalize.ts (TDD)                                                                                 | `lib/places/normalize.ts` + test                       | TDD    |
+| 2   | extract.ts (TDD) — Google address_components → struct                                              | `lib/places/extract.ts` + test                         | TDD    |
+| 3   | upsertCity / upsertNeighborhood                                                                    | `lib/locations/upsert.ts`                              | código |
+| 4   | properties/schemas + types + constants                                                             | `lib/properties/{schemas,types,constants}.ts`          | código |
+| 5   | properties/slug (TDD)                                                                              | `lib/properties/slug.ts` + test                        | TDD    |
+| 6   | properties/queries (list/get com filtros admin/público)                                            | `lib/properties/queries.ts`                            | código |
+| 7   | properties/actions (saveProperty + delete/archive/publish/featured)                                | `lib/properties/actions.ts`                            | código |
+| 8   | proxy Places autocomplete + details (fallback graceful)                                            | `app/admin/api/places/{autocomplete,details}/route.ts` | código |
+| 9   | PlacesAutocompleteInput com fallback manual                                                        | `imoveis/[id]/places-autocomplete.tsx`                 | código |
+| 10  | Lista de imóveis admin (tabela + filtros)                                                          | `imoveis/page.tsx` + `property-list.tsx`               | código |
+| 11  | Página /admin/imoveis/novo                                                                         | `imoveis/novo/page.tsx`                                | código |
+| 12  | Página /admin/imoveis/[id]                                                                         | `imoveis/[id]/page.tsx`                                | código |
+| 13  | Form multi-tab (Identificação, Comercial, Características, Endereço, Comodidades, Fotos, Exibição) | `imoveis/[id]/property-form.tsx`                       | código |
+| 14  | PhotoManager (galeria sortable + cover + delete)                                                   | `imoveis/[id]/photo-manager.tsx`                       | código |
+| 15  | PropertyCard público                                                                               | `components/public/property-card.tsx`                  | código |
+| 16  | Integração home: substituir placeholders por destaques reais                                       | `app/(public)/page.tsx`                                | código |
+| 17  | QA + build + commit                                                                                | -                                                      | QA     |
 
 ---
 

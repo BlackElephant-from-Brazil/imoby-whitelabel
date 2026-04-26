@@ -31,16 +31,9 @@ async function attachListMeta(
     .filter((id): id is string => Boolean(id));
 
   const [{ data: covers }, { data: neighborhoods }] = await Promise.all([
-    sb
-      .from('property_images')
-      .select('*')
-      .in('property_id', ids)
-      .eq('is_cover', true),
+    sb.from('property_images').select('*').in('property_id', ids).eq('is_cover', true),
     neighborhoodIds.length > 0
-      ? sb
-          .from('neighborhoods')
-          .select('id, name, city:cities(id, name)')
-          .in('id', neighborhoodIds)
+      ? sb.from('neighborhoods').select('id, name, city:cities(id, name)').in('id', neighborhoodIds)
       : Promise.resolve({ data: [] as never[] }),
   ]);
 

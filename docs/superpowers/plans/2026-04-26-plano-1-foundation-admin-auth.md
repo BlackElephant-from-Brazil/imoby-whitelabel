@@ -1296,11 +1296,9 @@ import { SupabaseStorageDriver } from '@/lib/storage/supabase-driver';
 function makeMockClient() {
   const upload = vi.fn().mockResolvedValue({ data: { path: 'abc/file.png' }, error: null });
   const remove = vi.fn().mockResolvedValue({ data: null, error: null });
-  const getPublicUrl = vi
-    .fn()
-    .mockReturnValue({
-      data: { publicUrl: 'https://x.supabase.co/storage/v1/object/public/site/abc/file.png' },
-    });
+  const getPublicUrl = vi.fn().mockReturnValue({
+    data: { publicUrl: 'https://x.supabase.co/storage/v1/object/public/site/abc/file.png' },
+  });
   const createSignedUrl = vi
     .fn()
     .mockResolvedValue({ data: { signedUrl: 'https://signed.example/x' }, error: null });

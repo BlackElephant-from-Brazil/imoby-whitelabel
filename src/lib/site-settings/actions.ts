@@ -26,7 +26,7 @@ async function updateSiteSettings(patch: SiteSettingsUpdate): Promise<ActionStat
   const sb = getSupabaseServiceRole();
   const { error } = await sb.from('site_settings').update(patch).eq('id', 1);
   if (error) return { error: 'Falha ao salvar: ' + error.message };
-  revalidatePath('/');
+  revalidatePath('/', 'layout');
   return { success: true };
 }
 
@@ -93,4 +93,3 @@ export async function updateSeo(_prev: ActionState, formData: FormData): Promise
   return updateSiteSettings(parsed.data);
 }
 
-export const initialActionState = initial;

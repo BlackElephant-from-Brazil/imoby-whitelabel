@@ -1,6 +1,8 @@
 import Link from 'next/link';
+import Image from 'next/image';
 import { Instagram, Facebook, Youtube, Linkedin, Music2 } from 'lucide-react';
 import type { SiteSettings } from '@/lib/site-settings/get-site-settings';
+import { siteFile } from '@/lib/storage/public-url';
 
 const SOCIAL_ICONS = {
   Instagram,
@@ -13,6 +15,7 @@ const SOCIAL_ICONS = {
 
 export function SiteFooter({ settings }: { settings: SiteSettings }) {
   const name = settings.company_name || 'Imobiliária';
+  const logoUrl = siteFile(settings.company_logo_path);
 
   const socials = (
     [
@@ -30,7 +33,18 @@ export function SiteFooter({ settings }: { settings: SiteSettings }) {
       <div className="mx-auto max-w-7xl px-6 py-20 lg:px-10">
         <div className="grid gap-16 md:grid-cols-12">
           <div className="md:col-span-5">
-            <div className="font-display text-3xl tracking-tight">{name}</div>
+            {logoUrl ? (
+              <Image
+                src={logoUrl}
+                alt={name}
+                height={56}
+                width={180}
+                className="h-14 w-auto object-contain"
+                unoptimized
+              />
+            ) : (
+              <div className="font-display text-3xl tracking-tight">{name}</div>
+            )}
             <p className="text-background/65 mt-4 max-w-sm text-sm leading-relaxed">
               {settings.about_title || 'Encontre o imóvel ideal com quem entende do mercado.'}
             </p>

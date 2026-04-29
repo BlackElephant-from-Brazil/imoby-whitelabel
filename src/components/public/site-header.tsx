@@ -1,5 +1,7 @@
 import Link from 'next/link';
+import Image from 'next/image';
 import type { SiteSettings } from '@/lib/site-settings/get-site-settings';
+import { siteFile } from '@/lib/storage/public-url';
 
 const NAV = [
   { href: '/imoveis?finalidade=alugar', label: 'Alugar' },
@@ -10,14 +12,23 @@ const NAV = [
 
 export function SiteHeader({ settings }: { settings: SiteSettings }) {
   const name = settings.company_name || 'Imobiliária';
+  const logoUrl = siteFile(settings.company_logo_path);
   return (
     <header className="border-border/60 bg-background/85 sticky top-0 z-40 border-b backdrop-blur-md">
       <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-6 lg:px-10">
-        <Link
-          href="/"
-          className="font-display text-foreground text-2xl tracking-tight transition-opacity hover:opacity-70"
-        >
-          {name}
+        <Link href="/" className="transition-opacity hover:opacity-70">
+          {logoUrl ? (
+            <Image
+              src={logoUrl}
+              alt={name}
+              height={48}
+              width={160}
+              className="h-12 w-auto object-contain"
+              unoptimized
+            />
+          ) : (
+            <span className="font-display text-foreground text-2xl tracking-tight">{name}</span>
+          )}
         </Link>
         <nav className="hidden items-center gap-10 md:flex">
           {NAV.map((item) => (

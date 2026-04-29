@@ -27,16 +27,18 @@ export async function savePropertyAction(input: PropertyInput): Promise<SaveProp
 
   // 1. Upsert location (city + neighborhood) and resolve neighborhood_id.
   let neighborhood_id: string | null = null;
-  try {
-    const loc = await ensureLocation(sb, {
-      city: data.city_name,
-      state: data.state_code,
-      country: data.country_code,
-      neighborhood: data.neighborhood_name,
-    });
-    neighborhood_id = loc.neighborhood_id;
-  } catch (err) {
-    return { ok: false, error: err instanceof Error ? err.message : 'Falha ao salvar localização' };
+  if (data.city_name) {
+    try {
+      const loc = await ensureLocation(sb, {
+        city: data.city_name,
+        state: data.state_code,
+        country: data.country_code,
+        neighborhood: data.neighborhood_name,
+      });
+      neighborhood_id = loc.neighborhood_id;
+    } catch (err) {
+      return { ok: false, error: err instanceof Error ? err.message : 'Falha ao salvar localização' };
+    }
   }
 
   // 2. Compute is_main_featured uniqueness: clear prior main if marking this one.

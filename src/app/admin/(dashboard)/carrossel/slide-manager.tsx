@@ -1,6 +1,6 @@
 'use client';
 
-import { useActionState, useState, useTransition } from 'react';
+import { useActionState, useEffect, useState, useTransition } from 'react';
 import Image from 'next/image';
 import {
   DndContext,
@@ -44,6 +44,12 @@ export function SlideManager({ initialSlides }: { initialSlides: HeroSlide[] }) 
   const [showAdd, setShowAdd] = useState(false);
   const [createState, createAction] = useActionState(createSlide, initial);
   const [pendingReorder, startReorder] = useTransition();
+
+  useEffect(() => {
+    if (createState.slide) {
+      setSlides((prev) => [...prev, createState.slide!]);
+    }
+  }, [createState.slide]);
 
   // Sync after server revalidation: when initialSlides reference changes (after action),
   // reset local state.
@@ -127,7 +133,11 @@ export function SlideManager({ initialSlides }: { initialSlides: HeroSlide[] }) 
           <SortableContext items={slides.map((s) => s.id)} strategy={verticalListSortingStrategy}>
             <ul className="space-y-3">
               {slides.map((slide) => (
-                <SortableSlide key={slide.id} slide={slide} />
+                <SortableSlide
+                  key={slide.id}
+                  slide={slide}
+                  onDeleted={(id) => setSlides((prev) => prev.filter((s) => s.id !== id))}
+                />
               ))}
             </ul>
           </SortableContext>
@@ -137,7 +147,7 @@ export function SlideManager({ initialSlides }: { initialSlides: HeroSlide[] }) 
   );
 }
 
-function SortableSlide({ slide }: { slide: HeroSlide }) {
+function SortableSlide({ slide, onDeleted }: { slide: HeroSlide; onDeleted: (id: string) => void }) {
   const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({
     id: slide.id,
   });
@@ -164,6 +174,7 @@ function SortableSlide({ slide }: { slide: HeroSlide }) {
     startTransition(async () => {
       const result = await deleteSlide(slide.id);
       if (result.error) setError(result.error);
+      else onDeleted(slide.id);
     });
   }
 

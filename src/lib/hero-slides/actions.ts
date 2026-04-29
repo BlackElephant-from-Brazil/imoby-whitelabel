@@ -6,7 +6,9 @@ import { requireAdmin } from '@/lib/auth/require-admin';
 import { getSupabaseServiceRole } from '@/lib/supabase/service-role';
 import { getStorageDriver } from '@/lib/storage/get-driver';
 
-export type SlideActionState = { error?: string; success?: boolean };
+import type { HeroSlide } from './get-hero-slides';
+
+export type SlideActionState = { error?: string; success?: boolean; slide?: HeroSlide };
 
 const createSchema = z.object({
   image_path: z.string().min(1, 'Faça upload de uma imagem'),
@@ -33,17 +35,21 @@ export async function createSlide(
     .limit(1);
   const nextOrder = max && max.length > 0 ? (max[0].sort_order ?? 0) + 1 : 0;
 
-  const { error } = await sb.from('hero_slides').insert({
-    image_path: parsed.data.image_path,
-    alt_text: parsed.data.alt_text,
-    sort_order: nextOrder,
-    is_active: true,
-  });
+  const { data: created, error } = await sb
+    .from('hero_slides')
+    .insert({
+      image_path: parsed.data.image_path,
+      alt_text: parsed.data.alt_text,
+      sort_order: nextOrder,
+      is_active: true,
+    })
+    .select()
+    .single();
   if (error) return { error: 'Falha ao criar slide: ' + error.message };
 
   revalidatePath('/');
   revalidatePath('/admin/carrossel');
-  return { success: true };
+  return { success: true, slide: created };
 }
 
 const updateSchema = z.object({

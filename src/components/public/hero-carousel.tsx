@@ -59,7 +59,7 @@ export function HeroCarousel({ slides, intervalMs = 5500 }: Props) {
             </div>
           ))}
         </div>
-        <div className="absolute inset-0 bg-gradient-to-b from-black/15 via-transparent to-black/35" />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-black/30 to-black/55" />
       </div>
 
       {slides.length > 1 && (

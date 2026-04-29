@@ -12,11 +12,12 @@ const optionalString = z
   .string()
   .trim()
   .max(2048)
+  .nullable()
   .optional()
   .transform((v) => (v && v.length > 0 ? v : null));
 
 const optionalNumber = z
-  .union([z.string(), z.number()])
+  .union([z.string(), z.number(), z.null()])
   .optional()
   .transform((v): number | null => {
     if (v === undefined || v === '' || v === null) return null;
@@ -77,8 +78,8 @@ export const propertySchema = z
     longitude: optionalNumber,
     google_place_id: optionalString,
     formatted_address: optionalString,
-    city_name: z.string().trim().min(1, 'Cidade obrigatória'),
-    state_code: z.string().trim().length(2, 'UF deve ter 2 letras'),
+    city_name: z.string().trim().default(''),
+    state_code: z.string().trim().max(2).default(''),
     country_code: z.string().trim().length(2).default('BR'),
     neighborhood_name: optionalString,
 
@@ -99,17 +100,25 @@ export const propertySchema = z
     message: 'Tipo incompatível com a categoria selecionada',
     path: ['type'],
   })
-  .refine((d) => d.for_rent || d.for_sale, {
+  .refine((d) => !d.publish || d.for_rent || d.for_sale, {
     message: 'Marque pelo menos uma finalidade (alugar ou comprar)',
     path: ['for_rent'],
   })
-  .refine((d) => !d.for_rent || (d.rent_price !== null && d.rent_price > 0), {
+  .refine((d) => !d.publish || !d.for_rent || (d.rent_price !== null && d.rent_price > 0), {
     message: 'Preço de aluguel obrigatório quando "Para alugar" está marcado',
     path: ['rent_price'],
   })
-  .refine((d) => !d.for_sale || (d.sale_price !== null && d.sale_price > 0), {
+  .refine((d) => !d.publish || !d.for_sale || (d.sale_price !== null && d.sale_price > 0), {
     message: 'Preço de venda obrigatório quando "Para vender" está marcado',
     path: ['sale_price'],
+  })
+  .refine((d) => !d.publish || d.city_name.length > 0, {
+    message: 'Cidade obrigatória para publicar',
+    path: ['city_name'],
+  })
+  .refine((d) => !d.publish || d.state_code.length === 2, {
+    message: 'UF obrigatória para publicar (ex: SP)',
+    path: ['state_code'],
   });
 
 export type PropertyInput = z.infer<typeof propertySchema>;
